@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 @Table(name = "lanches")
 @Getter
 @Setter
-public class LanchesModel {
+public class  LanchesModel {
 
     @Id
     @Column(nullable = false)
