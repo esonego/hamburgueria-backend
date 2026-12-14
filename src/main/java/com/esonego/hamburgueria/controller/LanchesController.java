@@ -14,8 +14,10 @@ import java.util.Optional;
 @RequestMapping("/lanches")
 public class LanchesController {
 
+    /* declara o repository para acessar os metodos do JpaRepository */
     private final LanchesRepository lanchesRepository;
 
+    /* spring injeta DI pelo construtor */
     public LanchesController(LanchesRepository lanchesRepository) {
         this.lanchesRepository = lanchesRepository;
     }
