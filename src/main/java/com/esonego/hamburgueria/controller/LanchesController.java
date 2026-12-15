@@ -3,11 +3,13 @@ package com.esonego.hamburgueria.controller;
 import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
 import com.esonego.hamburgueria.repository.LanchesRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
+@Tag(name = "Lanches", description = "todos os metodos para lanches")
 @RestController
 @RequestMapping("/lanches")
 public class LanchesController {

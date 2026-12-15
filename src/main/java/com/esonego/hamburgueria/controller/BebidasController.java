@@ -2,11 +2,13 @@ package com.esonego.hamburgueria.controller;
 
 import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
+@Tag(name = "Bebidas", description = "todos os metodos para bebidas")
 @RestController
 @RequestMapping("/bebidas")
 public class BebidasController {
