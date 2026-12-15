@@ -45,7 +45,7 @@ public class LanchesController {
         return lanchesRepository.save(lanche);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public void deleteLanches(@PathVariable Integer id, @RequestBody LanchesModel lanche) {
         lanchesRepository.deleteById(id);
     }
