@@ -6,7 +6,9 @@ import com.esonego.hamburgueria.model.PedidosModel;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,7 +41,7 @@ public class PedidosController {
 
     @Operation(summary = "Consultar pedido por id")
     @GetMapping("/{id}")
-    public Optional<PedidosResponseDto> getPedidosId(@PathVariable Integer id) {
+    public PedidosResponseDto getPedidosId(@PathVariable Integer id) {
         return pedidosRepository.findById(id)
                 .map(pedido -> {
                     PedidosResponseDto dto = new PedidosResponseDto();
@@ -47,7 +49,10 @@ public class PedidosController {
                     dto.setDataPedido(pedido.getDataPedido());
                     dto.setId(pedido.getId());
                     return dto;
-                });
+                })
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Pedido não encontrado"
+                ));
     }
 
     @Operation(summary = "Cadastrar pedido")
