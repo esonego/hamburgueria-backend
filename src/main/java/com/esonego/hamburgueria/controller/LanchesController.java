@@ -1,5 +1,7 @@
 package com.esonego.hamburgueria.controller;
 
+import com.esonego.hamburgueria.dto.LanchesRequestDto;
+import com.esonego.hamburgueria.dto.LanchesResponseDto;
 import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
 import com.esonego.hamburgueria.repository.LanchesRepository;
@@ -17,39 +19,75 @@ public class LanchesController {
 
     /* declara o repository para acessar os metodos do JpaRepository */
     private final LanchesRepository lanchesRepository;
-    private final BebidasRepository bebidasRepository;
 
     /* spring injeta DI pelo construtor */
     public LanchesController(LanchesRepository lanchesRepository, BebidasRepository bebidasRepository) {
         this.lanchesRepository = lanchesRepository;
-        this.bebidasRepository = bebidasRepository;
     }
 
     /* retornar todos os lanches */
     @Operation(summary = "Consultar lanches")
     @GetMapping
-    public List<LanchesModel> getLanches() {
-        return lanchesRepository.findAll();
+    public List<LanchesResponseDto> getLanches() {
+        return lanchesRepository.findAll()
+                .stream()
+                .map(lanche -> {
+                    LanchesResponseDto dto = new LanchesResponseDto();
+                    dto.setId(lanche.getId());
+                    dto.setNome(lanche.getNome());
+                    return dto;
+                })
+                .toList();
     }
 
     /* retornar o lanche pelo id dele */
     @Operation(summary = "Consultar lanche por id")
     @GetMapping("/{id}")
-    public Optional<LanchesModel> getLanchesId(@PathVariable Integer id) {
-        return lanchesRepository.findById(id);
+    public Optional<LanchesResponseDto> getLanchesId(@PathVariable Integer id) {
+        return lanchesRepository.findById(id)
+                .map(lanche -> {
+                    LanchesResponseDto dto = new LanchesResponseDto();
+                    dto.setId(lanche.getId());
+                    dto.setNome(lanche.getNome());
+                    return dto;
+                });
     }
 
     @Operation(summary = "Cadastrar lanche")
     @PostMapping
-    public LanchesModel postLanches(@RequestBody LanchesModel lanche) {
-        return lanchesRepository.save(lanche);
+    public LanchesResponseDto postLanches(@RequestBody LanchesRequestDto lanche) {
+        LanchesModel model = new LanchesModel(); // objeto vazio
+
+        model.setNome(lanche.getNome());
+        model.setPrecoVenda(lanche.getPrecoVenda());
+        model.setPrecoCusto(lanche.getPrecoCusto());
+
+        LanchesModel salvo = lanchesRepository.save(model); // objeto com dados novos a partir do vazio, preenchido pelo usuario
+        LanchesResponseDto dto = new LanchesResponseDto();
+
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+
+        return dto;
     }
 
     @Operation(summary = "Editar lanche")
     @PutMapping("/{id}")
-    public LanchesModel putLanches(@PathVariable Integer id, @RequestBody LanchesModel lanche) {
-        lanche.setId(id);
-        return lanchesRepository.save(lanche);
+    public LanchesResponseDto putLanches(@PathVariable Integer id, @RequestBody LanchesRequestDto lanche) {
+        LanchesModel model = lanchesRepository.findById(id) // objeto criado a partir de um dado recuperado
+                .orElseThrow(() -> new RuntimeException("Lanche não encontrado"));
+
+        model.setNome(lanche.getNome());
+        model.setPrecoVenda(lanche.getPrecoVenda());
+        model.setPrecoCusto(lanche.getPrecoCusto());
+
+        LanchesModel salvo = lanchesRepository.save(model); // objeto recuperado com dados alterados apos usuario realizar alteracao
+        LanchesResponseDto dto = new LanchesResponseDto(); // objeto dto vazio
+
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+
+        return dto; // objeto dto apos ser inserido dados a partir do salvo que sao os dados alterados
     }
 
     @Operation(summary = "Deletar lanche")
