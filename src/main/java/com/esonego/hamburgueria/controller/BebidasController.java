@@ -6,7 +6,9 @@ import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,13 +39,16 @@ public class BebidasController {
 
     @Operation(summary = "Consultar bebida por id")
     @GetMapping("/{id}")
-    public Optional<BebidasResponseDto> getBebidasId(@PathVariable Integer id) {
+    public BebidasResponseDto getBebidasId(@PathVariable Integer id) {
         return bebidasRepository.findById(id)
                 .map(bebida -> { // nao precisa de stream pra abrir porque o retorno é optional
                     BebidasResponseDto dto = new BebidasResponseDto();
                     dto.setNome(bebida.getNome());
                     return dto;
-                });
+                })
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Bebida não encontrada"
+                ));
     }
 
     @Operation(summary = "Cadastrar bebida")
