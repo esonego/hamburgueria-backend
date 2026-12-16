@@ -7,10 +7,11 @@ import com.esonego.hamburgueria.repository.BebidasRepository;
 import com.esonego.hamburgueria.repository.LanchesRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @Tag(name = "Lanches", description = "todos os metodos para lanches")
 @RestController
@@ -43,14 +44,17 @@ public class LanchesController {
     /* retornar o lanche pelo id dele */
     @Operation(summary = "Consultar lanche por id")
     @GetMapping("/{id}")
-    public Optional<LanchesResponseDto> getLanchesId(@PathVariable Integer id) {
+    public LanchesResponseDto getLanchesId(@PathVariable Integer id) {
         return lanchesRepository.findById(id)
                 .map(lanche -> {
                     LanchesResponseDto dto = new LanchesResponseDto();
                     dto.setId(lanche.getId());
                     dto.setNome(lanche.getNome());
                     return dto;
-                });
+                })
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Lanche não encontrado"
+                ));
     }
 
     @Operation(summary = "Cadastrar lanche")
