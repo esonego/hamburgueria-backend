@@ -6,7 +6,6 @@ import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.data.repository.core.support.RepositoryMethodInvocationListener;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +18,7 @@ public class BebidasController {
 
     private final BebidasRepository bebidasRepository;
 
-    public BebidasController(BebidasRepository bebidasRepository, RepositoryMethodInvocationListener repositoryMethodInvocationListener) {
+    public BebidasController(BebidasRepository bebidasRepository) {
         this.bebidasRepository = bebidasRepository;
     }
 
