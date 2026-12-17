@@ -1,15 +1,15 @@
 package com.esonego.hamburgueria.controller;
 
+import com.esonego.hamburgueria.dto.ClientesRequestDto;
 import com.esonego.hamburgueria.dto.ClientesResponseDto;
 import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.repository.ClientesRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.repository.core.support.RepositoryMethodInvocationListener;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -64,5 +64,68 @@ public class ClientesController {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Cliente não encontrado"
                 ));
+    }
+
+    @Operation(summary = "Cadastrar cliente")
+    @PostMapping
+    public ClientesResponseDto postClientes(@RequestBody ClientesRequestDto cliente) {
+        ClientesModel model = new ClientesModel();
+
+        model.setCep(cliente.getCep());
+        model.setComplemento(cliente.getComplemento());
+        model.setEmail(cliente.getEmail());
+        model.setNome(cliente.getNome());
+        model.setSobrenome(cliente.getSobrenome());
+        model.setRua(cliente.getRua());
+        model.setTelefone(cliente.getTelefone());
+
+        ClientesModel salvo = clientesRepository.save(model);
+        ClientesResponseDto dto = new ClientesResponseDto();
+
+        dto.setCep(salvo.getCep());
+        dto.setComplemento(salvo.getComplemento());
+        dto.setEmail(salvo.getEmail());
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+        dto.setSobrenome(salvo.getSobrenome());
+        dto.setRua(salvo.getRua());
+        dto.setTelefone(salvo.getTelefone());
+
+        return dto;
+    }
+
+    @Operation(summary = "Atualizar cliente")
+    @PutMapping
+    public ClientesResponseDto putClientes(@PathVariable Integer id, @RequestBody ClientesRequestDto cliente) {
+        ClientesModel model = clientesRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+
+        model.setCep(cliente.getCep());
+        model.setComplemento(cliente.getComplemento());
+        model.setEmail(cliente.getEmail());
+        model.setNome(cliente.getNome());
+        model.setSobrenome(cliente.getSobrenome());
+        model.setRua(cliente.getRua());
+        model.setTelefone(cliente.getTelefone());
+
+        ClientesModel salvo = clientesRepository.save(model);
+        ClientesResponseDto dto = new ClientesResponseDto();
+
+        dto.setCep(salvo.getCep());
+        dto.setComplemento(salvo.getComplemento());
+        dto.setEmail(salvo.getEmail());
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+        dto.setSobrenome(salvo.getSobrenome());
+        dto.setRua(salvo.getRua());
+        dto.setTelefone(salvo.getTelefone());
+
+        return  dto;
+    }
+
+    @Operation(summary = "Deletar cliente")
+    @DeleteMapping
+    public void deleteClientes(@PathVariable Integer id) {
+        clientesRepository.deleteById(id);
     }
 }
