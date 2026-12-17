@@ -6,9 +6,7 @@ import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.repository.ClientesRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.data.repository.core.support.RepositoryMethodInvocationListener;
 import org.springframework.http.HttpStatus;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -17,7 +15,7 @@ import java.util.List;
 @Tag(name = "Clientes", description = "todos os metodos para clientes")
 @RestController
 @RequestMapping("/clientes")
-public class aClientesController {
+public class ClientesController {
 
     private final ClientesRepository clientesRepository;
 
