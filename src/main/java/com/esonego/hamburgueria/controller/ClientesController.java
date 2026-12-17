@@ -17,7 +17,7 @@ import java.util.List;
 @Tag(name = "Clientes", description = "todos os metodos para clientes")
 @RestController
 @RequestMapping("/clientes")
-public class ClientesController {
+public class aClientesController {
 
     private final ClientesRepository clientesRepository;
 
