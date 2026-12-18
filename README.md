@@ -1,4 +1,5 @@
 # Hamburgueria API
+[![Versão](https://img.shields.io/github/v/release/esonego/hamburgueria-backend?label=vers%C3%A3o)](https://github.com/esonego/hamburgueria-backend/releases/latest)
 
 Sistema de backend para uma hamburgueria, sendo possível cadastrar, consultar, editar e deletar produtos (lanches e bebidas) e com pedidos.
 
