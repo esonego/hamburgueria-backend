@@ -1,0 +1,115 @@
+package com.esonego.hamburgueria.service;
+
+import com.esonego.hamburgueria.dto.ClientesRequestDto;
+import com.esonego.hamburgueria.dto.ClientesResponseDto;
+import com.esonego.hamburgueria.model.ClientesModel;
+import com.esonego.hamburgueria.repository.ClientesRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+public class ClientesService {
+
+    private final ClientesRepository clientesRepository;
+
+    public ClientesService(ClientesRepository clientesRepository) {
+        this.clientesRepository = clientesRepository;
+    }
+
+    public List<ClientesResponseDto> getClientes() {
+        return clientesRepository.findAll()
+                .stream()
+                .map(cliente -> {
+                    ClientesResponseDto dto = new ClientesResponseDto();
+                    dto.setCep(cliente.getCep());
+                    dto.setComplemento(cliente.getComplemento());
+                    dto.setEmail(cliente.getEmail());
+                    dto.setId(cliente.getId());
+                    dto.setNome(cliente.getNome());
+                    dto.setSobrenome(cliente.getSobrenome());
+                    dto.setRua(cliente.getRua());
+                    dto.setTelefone(cliente.getTelefone());
+                    return dto;
+                })
+                .toList();
+    }
+
+    public ClientesResponseDto getClientes(Integer id) {
+        return clientesRepository.findById(id)
+                .map(cliente -> {
+                    ClientesResponseDto dto = new ClientesResponseDto();
+                    dto.setCep(cliente.getCep());
+                    dto.setComplemento(cliente.getComplemento());
+                    dto.setEmail(cliente.getEmail());
+                    dto.setId(cliente.getId());
+                    dto.setNome(cliente.getNome());
+                    dto.setSobrenome(cliente.getSobrenome());
+                    dto.setRua(cliente.getRua());
+                    dto.setTelefone(cliente.getTelefone());
+                    return dto;
+                })
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Cliente não encontrado"
+                ));
+    }
+
+    public ClientesResponseDto postClientes(ClientesRequestDto cliente) {
+        ClientesModel model = new ClientesModel();
+
+        model.setCep(cliente.getCep());
+        model.setComplemento(cliente.getComplemento());
+        model.setEmail(cliente.getEmail());
+        model.setNome(cliente.getNome());
+        model.setSobrenome(cliente.getSobrenome());
+        model.setRua(cliente.getRua());
+        model.setTelefone(cliente.getTelefone());
+
+        ClientesModel salvo = clientesRepository.save(model);
+        ClientesResponseDto dto = new ClientesResponseDto();
+
+        dto.setCep(salvo.getCep());
+        dto.setComplemento(salvo.getComplemento());
+        dto.setEmail(salvo.getEmail());
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+        dto.setSobrenome(salvo.getSobrenome());
+        dto.setRua(salvo.getRua());
+        dto.setTelefone(salvo.getTelefone());
+
+        return dto;
+    }
+
+    public ClientesResponseDto putClientes(Integer id, ClientesRequestDto cliente) {
+        ClientesModel model = clientesRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+
+        model.setCep(cliente.getCep());
+        model.setComplemento(cliente.getComplemento());
+        model.setEmail(cliente.getEmail());
+        model.setNome(cliente.getNome());
+        model.setSobrenome(cliente.getSobrenome());
+        model.setRua(cliente.getRua());
+        model.setTelefone(cliente.getTelefone());
+
+        ClientesModel salvo = clientesRepository.save(model);
+        ClientesResponseDto dto = new ClientesResponseDto();
+
+        dto.setCep(salvo.getCep());
+        dto.setComplemento(salvo.getComplemento());
+        dto.setEmail(salvo.getEmail());
+        dto.setId(salvo.getId());
+        dto.setNome(salvo.getNome());
+        dto.setSobrenome(salvo.getSobrenome());
+        dto.setRua(salvo.getRua());
+        dto.setTelefone(salvo.getTelefone());
+
+        return dto;
+    }
+
+    public void deleteClientes(Integer id) {
+        clientesRepository.deleteById(id);
+    }
+}
