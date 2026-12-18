@@ -1,0 +1,83 @@
+package com.esonego.hamburgueria.service;
+
+import com.esonego.hamburgueria.dto.IngredientesRequestDto;
+import com.esonego.hamburgueria.dto.IngredientesResponseDto;
+import com.esonego.hamburgueria.model.IngredientesModel;
+import com.esonego.hamburgueria.repository.IngredientesRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+public class IngredientesService {
+
+    private final IngredientesRepository ingredientesRepository;
+
+    public IngredientesService(IngredientesRepository ingredientesRepository) {
+        this.ingredientesRepository = ingredientesRepository;
+    }
+
+    public List<IngredientesResponseDto> getIngredientes() {
+        return ingredientesRepository.findAll()
+                .stream()
+                .map(ingrediente -> {
+                    IngredientesResponseDto dto = new IngredientesResponseDto();
+                    dto.setId(ingrediente.getId());
+                    dto.setIngredientes(ingrediente.getIngredientes());
+                    dto.setLanche(ingrediente.getLanche());
+                    return dto;
+                })
+                .toList();
+    }
+
+    public IngredientesResponseDto getIngredientesId(Integer id) {
+        return ingredientesRepository.findById(id)
+                .map(ingrediente -> {
+                    IngredientesResponseDto dto = new IngredientesResponseDto();
+                    dto.setId(ingrediente.getId());
+                    dto.setIngredientes(ingrediente.getIngredientes());
+                    dto.setLanche(ingrediente.getLanche());
+                    return dto;
+                })
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Ingrediente não encontrado"
+                ));
+    }
+
+    public IngredientesResponseDto postIngredientes(IngredientesRequestDto ingrediente) {
+        IngredientesModel model = new IngredientesModel();
+
+        model.setIngredientes(ingrediente.getIngredientes());
+        model.setLanche(ingrediente.getLanche());
+
+        IngredientesModel salvo = ingredientesRepository.save(model);
+        IngredientesResponseDto dto = new IngredientesResponseDto();
+
+        dto.setLanche(model.getLanche());
+        dto.setIngredientes(model.getIngredientes());
+
+        return dto;
+    }
+
+    public IngredientesResponseDto postIngredientes(Integer id, IngredientesRequestDto ingrediente) {
+        IngredientesModel model = ingredientesRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ingrediente não encontrado"));
+
+        model.setLanche(ingrediente.getLanche());
+        model.setIngredientes(ingrediente.getIngredientes());
+
+        IngredientesModel salvo = ingredientesRepository.save(model);
+        IngredientesResponseDto dto = new IngredientesResponseDto();
+
+        dto.setLanche(model.getLanche());
+        dto.setIngredientes(model.getIngredientes());
+
+        return dto;
+    }
+
+    public void deleteIngredientes(Integer id) {
+        ingredientesRepository.deleteById(id);
+    }
+}
