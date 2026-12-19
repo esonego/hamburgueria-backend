@@ -107,6 +107,11 @@ public class ClientesService {
     }
 
     public void deleteClientes(Integer id) {
+
+        if(!clientesRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Cliente não encontrada.");
+        }
+
         clientesRepository.deleteById(id);
     }
 }
