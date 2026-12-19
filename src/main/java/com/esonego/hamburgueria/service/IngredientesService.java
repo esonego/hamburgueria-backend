@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.IngredientesRequestDto;
 import com.esonego.hamburgueria.dto.IngredientesResponseDto;
+import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.repository.IngredientesRepository;
 import org.springframework.http.HttpStatus;
@@ -41,9 +42,7 @@ public class IngredientesService {
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
                 })
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Ingrediente não encontrado"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
     }
 
     public IngredientesResponseDto postIngredientes(IngredientesRequestDto ingrediente) {
@@ -63,7 +62,7 @@ public class IngredientesService {
 
     public IngredientesResponseDto postIngredientes(Integer id, IngredientesRequestDto ingrediente) {
         IngredientesModel model = ingredientesRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ingrediente não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         model.setLanche(ingrediente.getLanche());
         model.setIngredientes(ingrediente.getIngredientes());
