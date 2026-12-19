@@ -85,6 +85,11 @@ public class ItemPedidosService {
     }
 
     public void deleteItemPedidos(Integer id) {
+
+        if(!itemPedidosRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Item pedidos não encontrado.");
+        }
+
         itemPedidosRepository.deleteById(id);
     }
 }
