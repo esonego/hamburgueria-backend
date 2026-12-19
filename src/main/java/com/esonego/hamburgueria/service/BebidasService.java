@@ -2,11 +2,10 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.BebidasRequestDto;
 import com.esonego.hamburgueria.dto.BebidasResponseDto;
+import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -37,9 +36,7 @@ public class BebidasService {
                     dto.setNome(bebida.getNome());
                     return dto;
                 })
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Bebida não encontrada"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Bebida não encontrada."));
     }
 
     public BebidasResponseDto postBebidas(BebidasRequestDto bebida) {
@@ -60,7 +57,7 @@ public class BebidasService {
 
     public BebidasResponseDto putBebibdas(Integer id, BebidasRequestDto bebida) {
         BebidasModel model = bebidasRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Bebida não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Bebida não encontrada."));
 
         model.setNome(bebida.getNome());
         model.setPrecoVenda(bebida.getPrecoVenda());
@@ -76,6 +73,11 @@ public class BebidasService {
     }
 
     public void deleteBebidas(Integer id) {
+
+        if(!bebidasRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Bebida não encontrada.");
+        }
+
         bebidasRepository.deleteById(id);
     }
 }
