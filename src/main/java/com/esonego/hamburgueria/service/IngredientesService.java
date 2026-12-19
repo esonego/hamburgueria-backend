@@ -42,7 +42,7 @@ public class IngredientesService {
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
                 })
-                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
     }
 
     public IngredientesResponseDto postIngredientes(IngredientesRequestDto ingrediente) {
@@ -62,7 +62,7 @@ public class IngredientesService {
 
     public IngredientesResponseDto postIngredientes(Integer id, IngredientesRequestDto ingrediente) {
         IngredientesModel model = ingredientesRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
 
         model.setLanche(ingrediente.getLanche());
         model.setIngredientes(ingrediente.getIngredientes());
