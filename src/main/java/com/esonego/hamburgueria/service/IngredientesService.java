@@ -5,10 +5,7 @@ import com.esonego.hamburgueria.dto.IngredientesResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.repository.IngredientesRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
 
 @Service
@@ -77,6 +74,11 @@ public class IngredientesService {
     }
 
     public void deleteIngredientes(Integer id) {
+
+        if(!ingredientesRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Ingredientes não encontrado.");
+        }
+
         ingredientesRepository.deleteById(id);
     }
 }
