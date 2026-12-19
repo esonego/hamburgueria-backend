@@ -44,7 +44,7 @@ public class ItemPedidosService {
                     dto.setId(itemPedido.getId());
                     return dto;
                 })
-                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Item pedidos não encontrado."));
     }
 
     public ItemPedidosResponseDto postItemPedidos(ItemPedidosRequestDto itemPedido) {
@@ -67,7 +67,7 @@ public class ItemPedidosService {
 
     public ItemPedidosResponseDto postItemPedidos(Integer id, ItemPedidosRequestDto itemPedido) {
         ItemPedidosModel model = itemPedidosRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("item pedido não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Item pedidos não encontrado."));
 
         model.setBebida(itemPedido.getBebida());
         model.setLanche(itemPedido.getLanche());
