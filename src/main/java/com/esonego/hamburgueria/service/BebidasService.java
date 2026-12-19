@@ -23,6 +23,7 @@ public class BebidasService {
                 .stream() // usar o stream porque abro uma lista e seus objetos
                 .map(bebida -> {
                     BebidasResponseDto dto = new BebidasResponseDto();
+                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
                     return dto;
                 })
@@ -33,6 +34,7 @@ public class BebidasService {
         return bebidasRepository.findById(id)
                 .map(bebida -> { // nao precisa de stream pra abrir porque o retorno é optional
                     BebidasResponseDto dto = new BebidasResponseDto();
+                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
                     return dto;
                 })
