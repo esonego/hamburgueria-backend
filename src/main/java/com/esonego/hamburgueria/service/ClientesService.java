@@ -2,11 +2,10 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.ClientesRequestDto;
 import com.esonego.hamburgueria.dto.ClientesResponseDto;
+import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.repository.ClientesRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -51,9 +50,7 @@ public class ClientesService {
                     dto.setTelefone(cliente.getTelefone());
                     return dto;
                 })
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Cliente não encontrado"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
     }
 
     public ClientesResponseDto postClientes(ClientesRequestDto cliente) {
@@ -84,7 +81,7 @@ public class ClientesService {
 
     public ClientesResponseDto putClientes(Integer id, ClientesRequestDto cliente) {
         ClientesModel model = clientesRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         model.setCep(cliente.getCep());
         model.setComplemento(cliente.getComplemento());
