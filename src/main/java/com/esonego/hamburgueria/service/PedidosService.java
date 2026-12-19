@@ -40,7 +40,7 @@ public class PedidosService {
                     dto.setId(pedido.getId());
                     return dto;
                 })
-                .orElseThrow(() -> new ResourceNotFoundException("Pedidos não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
     }
 
     public PedidosResponseDto postPedidos(PedidosRequestDto pedido) {
@@ -58,7 +58,7 @@ public class PedidosService {
 
     public PedidosResponseDto putPedidos(Integer id, PedidosRequestDto pedido) {
         PedidosModel model = pedidosRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Pedidos não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
 
         model.setCliente(pedido.getCliente());
         PedidosModel salvo = pedidosRepository.save(model);
@@ -72,6 +72,11 @@ public class PedidosService {
     }
 
     public void deletePedidos(Integer id) {
+
+        if(!pedidosRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Pedido não encontrado.");
+        }
+
         pedidosRepository.deleteById(id);
     }
 }
