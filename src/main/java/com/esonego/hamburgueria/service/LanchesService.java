@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.LanchesRequestDto;
 import com.esonego.hamburgueria.dto.LanchesResponseDto;
+import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.LanchesRepository;
 import org.springframework.http.HttpStatus;
@@ -40,9 +41,7 @@ public class LanchesService {
                     dto.setNome(lanche.getNome());
                     return dto;
                 })
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Lanche não encontrado"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Lanches não encontrado."));
     }
 
     public LanchesResponseDto postLanches(LanchesRequestDto lanche) {
@@ -63,9 +62,7 @@ public class LanchesService {
 
     public LanchesResponseDto putLanches(Integer id, LanchesRequestDto lanche) {
         LanchesModel model = lanchesRepository.findById(id) // objeto criado a partir de um dado recuperado
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Lanche não encontrado"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Lanches não encontrado."));
 
         model.setNome(lanche.getNome());
         model.setPrecoVenda(lanche.getPrecoVenda());
