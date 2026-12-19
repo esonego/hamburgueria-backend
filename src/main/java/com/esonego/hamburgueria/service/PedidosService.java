@@ -2,11 +2,10 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
 import com.esonego.hamburgueria.dto.PedidosResponseDto;
+import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.PedidosModel;
 import com.esonego.hamburgueria.repository.PedidosRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -41,9 +40,7 @@ public class PedidosService {
                     dto.setId(pedido.getId());
                     return dto;
                 })
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Pedido não encontrado"
-                ));
+                .orElseThrow(() -> new ResourceNotFoundException("Pedidos não encontrado."));
     }
 
     public PedidosResponseDto postPedidos(PedidosRequestDto pedido) {
@@ -61,7 +58,7 @@ public class PedidosService {
 
     public PedidosResponseDto putPedidos(Integer id, PedidosRequestDto pedido) {
         PedidosModel model = pedidosRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Pedido não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Pedidos não encontrado."));
 
         model.setCliente(pedido.getCliente());
         PedidosModel salvo = pedidosRepository.save(model);
