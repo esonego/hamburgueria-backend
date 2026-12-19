@@ -5,10 +5,8 @@ import com.esonego.hamburgueria.dto.LanchesResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.LanchesRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -41,7 +39,7 @@ public class LanchesService {
                     dto.setNome(lanche.getNome());
                     return dto;
                 })
-                .orElseThrow(() -> new ResourceNotFoundException("Lanches não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Lanche não encontrado."));
     }
 
     public LanchesResponseDto postLanches(LanchesRequestDto lanche) {
@@ -62,7 +60,7 @@ public class LanchesService {
 
     public LanchesResponseDto putLanches(Integer id, LanchesRequestDto lanche) {
         LanchesModel model = lanchesRepository.findById(id) // objeto criado a partir de um dado recuperado
-                .orElseThrow(() -> new ResourceNotFoundException("Lanches não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Lanche não encontrado."));
 
         model.setNome(lanche.getNome());
         model.setPrecoVenda(lanche.getPrecoVenda());
@@ -78,6 +76,11 @@ public class LanchesService {
     }
 
     public void deleteLanches(Integer id) {
+
+        if(!lanchesRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Lanche não encontrada.");
+        }
+
         lanchesRepository.deleteById(id);
     }
 }
