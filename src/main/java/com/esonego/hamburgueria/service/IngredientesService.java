@@ -1,11 +1,17 @@
 package com.esonego.hamburgueria.service;
 
+import com.esonego.hamburgueria.dto.ClientesRequestDto;
+import com.esonego.hamburgueria.dto.ClientesResponseDto;
 import com.esonego.hamburgueria.dto.IngredientesRequestDto;
 import com.esonego.hamburgueria.dto.IngredientesResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
+import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.repository.IngredientesRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+
 import java.util.List;
 
 @Service
@@ -51,24 +57,27 @@ public class IngredientesService {
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
 
-        dto.setLanche(model.getLanche());
-        dto.setIngredientes(model.getIngredientes());
+        dto.setId(salvo.getId());
+        dto.setLanche(salvo.getLanche());
+        dto.setIngredientes(salvo.getIngredientes());
 
         return dto;
     }
 
-    public IngredientesResponseDto postIngredientes(Integer id, IngredientesRequestDto ingrediente) {
+    public IngredientesResponseDto putClientes(Integer id, IngredientesRequestDto cliente) {
         IngredientesModel model = ingredientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
 
-        model.setLanche(ingrediente.getLanche());
-        model.setIngredientes(ingrediente.getIngredientes());
+        model.setIngredientes(cliente.getIngredientes());
+        model.setLanche(cliente.getLanche());
+        model.setId(cliente.getLanche().getId());
 
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
 
-        dto.setLanche(model.getLanche());
-        dto.setIngredientes(model.getIngredientes());
+        dto.setIngredientes(salvo.getIngredientes());
+        dto.setLanche(salvo.getLanche());
+        dto.setId(salvo.getLanche().getId());
 
         return dto;
     }
