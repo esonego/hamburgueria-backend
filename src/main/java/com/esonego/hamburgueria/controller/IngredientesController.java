@@ -41,7 +41,7 @@ public class IngredientesController {
     @Operation(summary = "Editar ingrediente")
     @PutMapping
     public IngredientesResponseDto putIngredientes(@PathVariable Integer id, @RequestBody IngredientesRequestDto ingrediente) {
-        return ingredientesService.postIngredientes(id, ingrediente);
+        return ingredientesService.putIngredientes(id, ingrediente);
     }
 
     @Operation(summary = "Deletar ingrediente")

@@ -64,7 +64,7 @@ public class IngredientesService {
         return dto;
     }
 
-    public IngredientesResponseDto putClientes(Integer id, IngredientesRequestDto ingrediente) {
+    public IngredientesResponseDto putIngredientes(Integer id, IngredientesRequestDto ingrediente) {
         IngredientesModel model = ingredientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
 
