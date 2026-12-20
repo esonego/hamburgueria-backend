@@ -64,13 +64,13 @@ public class IngredientesService {
         return dto;
     }
 
-    public IngredientesResponseDto putClientes(Integer id, IngredientesRequestDto cliente) {
+    public IngredientesResponseDto putClientes(Integer id, IngredientesRequestDto ingrediente) {
         IngredientesModel model = ingredientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
 
-        model.setIngredientes(cliente.getIngredientes());
-        model.setLanche(cliente.getLanche());
-        model.setId(cliente.getLanche().getId());
+        model.setIngredientes(ingrediente.getIngredientes());
+        model.setLanche(ingrediente.getLanche());
+        model.setId(ingrediente.getLanche().getId());
 
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
