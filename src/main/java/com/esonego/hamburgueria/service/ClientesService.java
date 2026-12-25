@@ -76,6 +76,7 @@ public class ClientesService {
         dto.setRua(salvo.getRua());
         dto.setTelefone(salvo.getTelefone());
         dto.setNumero(salvo.getNumero());
+        dto.setId(salvo.getId());
 
         return dto;
     }
