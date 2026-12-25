@@ -30,6 +30,7 @@ public class ClientesService {
                     dto.setSobrenome(cliente.getSobrenome());
                     dto.setRua(cliente.getRua());
                     dto.setTelefone(cliente.getTelefone());
+                    dto.setNumero(cliente.getNumero());
                     return dto;
                 })
                 .toList();
@@ -46,6 +47,7 @@ public class ClientesService {
                     dto.setSobrenome(cliente.getSobrenome());
                     dto.setRua(cliente.getRua());
                     dto.setTelefone(cliente.getTelefone());
+                    dto.setNumero(cliente.getNumero());
                     return dto;
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
@@ -61,6 +63,7 @@ public class ClientesService {
         model.setSobrenome(cliente.getSobrenome());
         model.setRua(cliente.getRua());
         model.setTelefone(cliente.getTelefone());
+        model.setNumero(cliente.getNumero());
 
         ClientesModel salvo = clientesRepository.save(model);
         ClientesResponseDto dto = new ClientesResponseDto();
@@ -72,6 +75,7 @@ public class ClientesService {
         dto.setSobrenome(salvo.getSobrenome());
         dto.setRua(salvo.getRua());
         dto.setTelefone(salvo.getTelefone());
+        dto.setNumero(salvo.getNumero());
 
         return dto;
     }
@@ -87,6 +91,7 @@ public class ClientesService {
         model.setSobrenome(cliente.getSobrenome());
         model.setRua(cliente.getRua());
         model.setTelefone(cliente.getTelefone());
+        model.setNumero(cliente.getNumero());
 
         ClientesModel salvo = clientesRepository.save(model);
         ClientesResponseDto dto = new ClientesResponseDto();
@@ -98,6 +103,7 @@ public class ClientesService {
         dto.setSobrenome(salvo.getSobrenome());
         dto.setRua(salvo.getRua());
         dto.setTelefone(salvo.getTelefone());
+        dto.setNumero(salvo.getNumero());
 
         return dto;
     }
