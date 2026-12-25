@@ -25,7 +25,6 @@ public class PedidosService {
                     PedidosResponseDto dto = new PedidosResponseDto();
                     dto.setCliente(pedido.getCliente());
                     dto.setDataPedido(pedido.getDataPedido());
-                    dto.setId(pedido.getId());
                     return dto;
                 })
                 .toList();
@@ -37,7 +36,6 @@ public class PedidosService {
                     PedidosResponseDto dto = new PedidosResponseDto();
                     dto.setCliente(pedido.getCliente());
                     dto.setDataPedido(pedido.getDataPedido());
-                    dto.setId(pedido.getId());
                     return dto;
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
@@ -65,7 +63,6 @@ public class PedidosService {
         PedidosResponseDto dto = new PedidosResponseDto();
 
         dto.setCliente(salvo.getCliente());
-        dto.setId(salvo.getId());
         dto.setDataPedido(salvo.getDataPedido());
 
         return dto;

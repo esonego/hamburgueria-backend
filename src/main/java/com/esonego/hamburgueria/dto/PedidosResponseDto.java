@@ -10,7 +10,6 @@ import java.sql.Date;
 @Setter
 public class PedidosResponseDto {
 
-    private Integer id;
     private ClientesModel cliente;
     private Date dataPedido;
 }
