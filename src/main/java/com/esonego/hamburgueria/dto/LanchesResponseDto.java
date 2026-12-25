@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 @Setter
 public class LanchesResponseDto {
 
-    private Integer id;
     private String nome;
+    private BigDecimal precoVenda;
+    private BigDecimal precoCusto;
 }
