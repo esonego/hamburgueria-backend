@@ -1,16 +1,11 @@
 package com.esonego.hamburgueria.service;
 
-import com.esonego.hamburgueria.dto.ClientesRequestDto;
-import com.esonego.hamburgueria.dto.ClientesResponseDto;
 import com.esonego.hamburgueria.dto.IngredientesRequestDto;
 import com.esonego.hamburgueria.dto.IngredientesResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
-import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.repository.IngredientesRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -28,7 +23,6 @@ public class IngredientesService {
                 .stream()
                 .map(ingrediente -> {
                     IngredientesResponseDto dto = new IngredientesResponseDto();
-                    dto.setId(ingrediente.getId());
                     dto.setIngredientes(ingrediente.getIngredientes());
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
@@ -40,7 +34,6 @@ public class IngredientesService {
         return ingredientesRepository.findById(id)
                 .map(ingrediente -> {
                     IngredientesResponseDto dto = new IngredientesResponseDto();
-                    dto.setId(ingrediente.getId());
                     dto.setIngredientes(ingrediente.getIngredientes());
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
@@ -57,7 +50,6 @@ public class IngredientesService {
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
 
-        dto.setId(salvo.getId());
         dto.setLanche(salvo.getLanche());
         dto.setIngredientes(salvo.getIngredientes());
 
@@ -77,7 +69,6 @@ public class IngredientesService {
 
         dto.setIngredientes(salvo.getIngredientes());
         dto.setLanche(salvo.getLanche());
-        dto.setId(salvo.getLanche().getId());
 
         return dto;
     }

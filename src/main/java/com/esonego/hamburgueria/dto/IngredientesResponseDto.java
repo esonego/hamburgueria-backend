@@ -8,7 +8,6 @@ import lombok.Setter;
 @Setter
 public class IngredientesResponseDto {
 
-    private Integer id;
     private LanchesModel lanche;
     private String ingredientes;
 }
