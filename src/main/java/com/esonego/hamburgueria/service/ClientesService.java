@@ -26,7 +26,6 @@ public class ClientesService {
                     dto.setCep(cliente.getCep());
                     dto.setComplemento(cliente.getComplemento());
                     dto.setEmail(cliente.getEmail());
-                    dto.setId(cliente.getId());
                     dto.setNome(cliente.getNome());
                     dto.setSobrenome(cliente.getSobrenome());
                     dto.setRua(cliente.getRua());
@@ -43,7 +42,6 @@ public class ClientesService {
                     dto.setCep(cliente.getCep());
                     dto.setComplemento(cliente.getComplemento());
                     dto.setEmail(cliente.getEmail());
-                    dto.setId(cliente.getId());
                     dto.setNome(cliente.getNome());
                     dto.setSobrenome(cliente.getSobrenome());
                     dto.setRua(cliente.getRua());
@@ -70,7 +68,6 @@ public class ClientesService {
         dto.setCep(salvo.getCep());
         dto.setComplemento(salvo.getComplemento());
         dto.setEmail(salvo.getEmail());
-        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setSobrenome(salvo.getSobrenome());
         dto.setRua(salvo.getRua());
@@ -97,7 +94,6 @@ public class ClientesService {
         dto.setCep(salvo.getCep());
         dto.setComplemento(salvo.getComplemento());
         dto.setEmail(salvo.getEmail());
-        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setSobrenome(salvo.getSobrenome());
         dto.setRua(salvo.getRua());

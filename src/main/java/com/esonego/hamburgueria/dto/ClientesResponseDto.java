@@ -7,7 +7,6 @@ import lombok.Setter;
 @Setter
 public class ClientesResponseDto {
 
-    private Integer id;
     private String nome;
     private String sobrenome;
     private String email;
