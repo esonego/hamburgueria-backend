@@ -5,6 +5,7 @@ import com.esonego.hamburgueria.dto.BebidasResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
+import org.springframework.jmx.access.MBeanProxyFactoryBean;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,8 +24,9 @@ public class BebidasService {
                 .stream() // usar o stream porque abro uma lista e seus objetos
                 .map(bebida -> {
                     BebidasResponseDto dto = new BebidasResponseDto();
-                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
+                    dto.setPrecoVenda(bebida.getPrecoCusto());
+                    dto.setPrecoCusto(bebida.getPrecoCusto());
                     return dto;
                 })
                 .toList();
@@ -34,8 +36,9 @@ public class BebidasService {
         return bebidasRepository.findById(id)
                 .map(bebida -> { // nao precisa de stream pra abrir porque o retorno é optional
                     BebidasResponseDto dto = new BebidasResponseDto();
-                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
+                    dto.setPrecoVenda(bebida.getPrecoCusto());
+                    dto.setPrecoCusto(bebida.getPrecoCusto());
                     return dto;
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Bebida não encontrada."));
@@ -51,8 +54,9 @@ public class BebidasService {
         BebidasModel salvo = bebidasRepository.save(model);
         BebidasResponseDto dto = new BebidasResponseDto();
 
-        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
+        dto.setPrecoVenda(salvo.getPrecoCusto());
+        dto.setPrecoCusto(salvo.getPrecoCusto());
 
         return dto;
     }
@@ -68,8 +72,9 @@ public class BebidasService {
         BebidasModel salvo = bebidasRepository.save(model);
         BebidasResponseDto dto = new BebidasResponseDto();
 
-        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
+        dto.setPrecoVenda(salvo.getPrecoCusto());
+        dto.setPrecoCusto(salvo.getPrecoCusto());
 
         return dto;
     }
