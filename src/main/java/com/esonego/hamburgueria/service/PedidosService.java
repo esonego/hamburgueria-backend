@@ -3,7 +3,9 @@ package com.esonego.hamburgueria.service;
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
 import com.esonego.hamburgueria.dto.PedidosResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
+import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.PedidosModel;
+import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +15,11 @@ import java.util.List;
 public class PedidosService {
 
     private final PedidosRepository pedidosRepository;
+    private final ClientesRepository clientesRepository;
 
-    public PedidosService(PedidosRepository pedidosRepository) {
+    public PedidosService(PedidosRepository pedidosRepository, ClientesRepository clientesRepository) {
         this.pedidosRepository = pedidosRepository;
+        this.clientesRepository = clientesRepository;
     }
 
     public List<PedidosResponseDto> getPedidos() {
@@ -43,12 +47,14 @@ public class PedidosService {
 
     public PedidosResponseDto postPedidos(PedidosRequestDto pedido) {
         PedidosModel model = new PedidosModel();
+        ClientesModel cliente = clientesRepository.findById(pedido.getCliente().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
-        model.setCliente(pedido.getCliente());
+        model.setCliente(cliente);
 
         PedidosModel salvo = pedidosRepository.save(model);
-        PedidosResponseDto dto = new PedidosResponseDto();
 
+        PedidosResponseDto dto = new PedidosResponseDto();
         dto.setCliente(salvo.getCliente());
 
         return dto;
