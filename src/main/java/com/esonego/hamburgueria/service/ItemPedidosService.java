@@ -5,9 +5,7 @@ import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ItemPedidosModel;
 import com.esonego.hamburgueria.repository.ItemPedidosRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -28,7 +26,6 @@ public class ItemPedidosService {
                     dto.setBebida(itemPedido.getBebida());
                     dto.setLanche(itemPedido.getLanche());
                     dto.setPedido(itemPedido.getPedido());
-                    dto.setId(itemPedido.getId());
                     return dto;
                 })
                 .toList();
@@ -41,7 +38,6 @@ public class ItemPedidosService {
                     dto.setBebida(itemPedido.getBebida());
                     dto.setLanche(itemPedido.getLanche());
                     dto.setPedido(itemPedido.getPedido());
-                    dto.setId(itemPedido.getId());
                     return dto;
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Item pedidos não encontrado."));
@@ -60,7 +56,6 @@ public class ItemPedidosService {
         dto.setBebida(salvo.getBebida());
         dto.setLanche(salvo.getLanche());
         dto.setPedido(salvo.getPedido());
-        dto.setId(salvo.getId());
 
         return dto;
     }
@@ -79,7 +74,6 @@ public class ItemPedidosService {
         dto.setBebida(salvo.getBebida());
         dto.setLanche(salvo.getLanche());
         dto.setPedido(salvo.getPedido());
-        dto.setId(salvo.getId());
 
         return dto;
     }
