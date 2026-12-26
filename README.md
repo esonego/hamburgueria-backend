@@ -5,12 +5,7 @@ Sistema de backend para uma hamburgueria, sendo possível cadastrar, consultar, 
 
 ## Stack
 
-Principais ferramentas e tecnologicas para desenvolver o sistema.
-
-- Java 21
-- Spring boot
-- PostgreSQL 18
-- Swagger UI 3.2.1
+<p align="left"><img src="https://skillicons.dev/icons?i=postgres,java,spring" /> </p>
 
 ## Relacionamento das entidades
 
