@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "Item pedidos", description = "todos os metodos para item pedidos")
+@RestController
+@RequestMapping("/itemPedidos")
 public class ItemPedidosController {
 
     private final ItemPedidosService itemPedidosService;
