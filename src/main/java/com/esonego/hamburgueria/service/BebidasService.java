@@ -7,6 +7,8 @@ import com.esonego.hamburgueria.model.BebidasModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
 import org.springframework.jmx.access.MBeanProxyFactoryBean;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 
 import java.util.List;
 
@@ -24,9 +26,21 @@ public class BebidasService {
     }
 
     public List<BebidasResponseDto> getBebidas(String nome) {
+        return getBebidas(nome, null);
+    }
+
+    public List<BebidasResponseDto> getBebidas(String nome, String ordemPreco) {
+        Sort sort = Sort.unsorted();
+        if (ordemPreco != null) {
+            if (!ordemPreco.equalsIgnoreCase("asc") && !ordemPreco.equalsIgnoreCase("desc")) {
+                throw new InvalidRequestException("Ordem de preço deve ser asc ou desc.");
+            }
+            sort = Sort.by(Sort.Direction.fromString(ordemPreco), "precoVenda").and(Sort.by("id"));
+        }
+        nome = nome == null ? null : nome.trim();
         List<BebidasModel> bebidas = nome == null || nome.isBlank()
-                ? bebidasRepository.findAll()
-                : bebidasRepository.findByNomeContainingIgnoreCase(nome);
+                ? bebidasRepository.findAll(sort)
+                : bebidasRepository.findByNomeContainingIgnoreCase(nome, sort);
 
         return bebidas.stream()
                 .map(bebida -> {
