@@ -23,8 +23,11 @@ public class BebidasController {
 
     @Operation(summary = "Consultar bebidas")
     @GetMapping
-    public List<BebidasResponseDto> getBebidas() {
-        return bebidasService.getBebidas();
+    public List<BebidasResponseDto> getBebidas(@RequestParam(required = false) String nome) {
+        if (nome == null || nome.isBlank()) {
+            return bebidasService.getBebidas();
+        }
+        return bebidasService.getBebidas(nome.trim());
     }
 
     @Operation(summary = "Consultar bebida por id")

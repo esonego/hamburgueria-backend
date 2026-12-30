@@ -55,6 +55,13 @@ class BebidasControllerTest {
     }
 
     @Test
+    void pesquisaPorNome() throws Exception {
+        when(service.getBebidas("Suco")).thenReturn(List.of());
+        mvc.perform(get("/bebidas").param("nome", " Suco ")).andExpect(status().isOk());
+        verify(service).getBebidas("Suco");
+    }
+
+    @Test
     void rejeitaCamposObrigatoriosAusentes() throws Exception {
         mvc.perform(post("/bebidas").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());

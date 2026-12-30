@@ -20,8 +20,15 @@ public class BebidasService {
     }
 
     public List<BebidasResponseDto> getBebidas() {
-        return bebidasRepository.findAll()
-                .stream() // usar o stream porque abro uma lista e seus objetos
+        return getBebidas(null);
+    }
+
+    public List<BebidasResponseDto> getBebidas(String nome) {
+        List<BebidasModel> bebidas = nome == null || nome.isBlank()
+                ? bebidasRepository.findAll()
+                : bebidasRepository.findByNomeContainingIgnoreCase(nome);
+
+        return bebidas.stream()
                 .map(bebida -> {
                     BebidasResponseDto dto = new BebidasResponseDto();
                     dto.setId(bebida.getId());

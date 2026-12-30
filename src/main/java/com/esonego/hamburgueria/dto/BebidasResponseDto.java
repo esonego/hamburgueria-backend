@@ -14,4 +14,11 @@ public class BebidasResponseDto {
     private String nome;
     private BigDecimal precoVenda;
     private BigDecimal precoCusto;
+
+    public BigDecimal getLucroUnitario() {
+        if (precoVenda == null || precoCusto == null) {
+            return null;
+        }
+        return precoVenda.subtract(precoCusto);
+    }
 }
