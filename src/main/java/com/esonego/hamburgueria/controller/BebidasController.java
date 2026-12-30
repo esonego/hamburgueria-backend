@@ -5,6 +5,7 @@ import com.esonego.hamburgueria.dto.BebidasResponseDto;
 import com.esonego.hamburgueria.service.BebidasService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,13 +35,13 @@ public class BebidasController {
 
     @Operation(summary = "Cadastrar bebida")
     @PostMapping
-    public BebidasResponseDto postBebidas(@RequestBody BebidasRequestDto bebida) {
+    public BebidasResponseDto postBebidas(@Valid @RequestBody BebidasRequestDto bebida) {
         return bebidasService.postBebidas(bebida);
     }
 
     @Operation(summary = "Editar bebida")
     @PutMapping("/{id}")
-    public BebidasResponseDto putBebibdas(@PathVariable Integer id, @RequestBody BebidasRequestDto bebida) {
+    public BebidasResponseDto putBebibdas(@PathVariable Integer id, @Valid @RequestBody BebidasRequestDto bebida) {
         return bebidasService.putBebibdas(id, bebida);
     }
 
