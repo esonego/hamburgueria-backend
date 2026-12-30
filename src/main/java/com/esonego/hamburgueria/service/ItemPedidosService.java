@@ -4,7 +4,10 @@ import com.esonego.hamburgueria.dto.ItemPedidosRequestDto;
 import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ItemPedidosModel;
+import com.esonego.hamburgueria.repository.BebidasRepository;
 import com.esonego.hamburgueria.repository.ItemPedidosRepository;
+import com.esonego.hamburgueria.repository.LanchesRepository;
+import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,9 +16,16 @@ import java.util.List;
 public class ItemPedidosService {
 
     private final ItemPedidosRepository itemPedidosRepository;
+    private final PedidosRepository pedidosRepository;
+    private final LanchesRepository lanchesRepository;
+    private final BebidasRepository bebidasRepository;
 
-    public ItemPedidosService(ItemPedidosRepository itemPedidosRepository) {
+    public ItemPedidosService(ItemPedidosRepository itemPedidosRepository, PedidosRepository pedidosRepository,
+                              LanchesRepository lanchesRepository, BebidasRepository bebidasRepository) {
         this.itemPedidosRepository = itemPedidosRepository;
+        this.pedidosRepository = pedidosRepository;
+        this.lanchesRepository = lanchesRepository;
+        this.bebidasRepository = bebidasRepository;
     }
 
     public List<ItemPedidosResponseDto> getItemPedidos() {
@@ -23,6 +33,7 @@ public class ItemPedidosService {
                 .stream()
                 .map(itemPedido -> {
                     ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
+                    dto.setId(itemPedido.getId());
                     dto.setBebida(itemPedido.getBebida());
                     dto.setLanche(itemPedido.getLanche());
                     dto.setPedido(itemPedido.getPedido());
@@ -35,6 +46,7 @@ public class ItemPedidosService {
         return itemPedidosRepository.findById(id)
                 .map(itemPedido -> {
                     ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
+                    dto.setId(itemPedido.getId());
                     dto.setBebida(itemPedido.getBebida());
                     dto.setLanche(itemPedido.getLanche());
                     dto.setPedido(itemPedido.getPedido());
@@ -46,13 +58,12 @@ public class ItemPedidosService {
     public ItemPedidosResponseDto postItemPedidos(ItemPedidosRequestDto itemPedido) {
         ItemPedidosModel model = new ItemPedidosModel();
 
-        model.setBebida(itemPedido.getBebida());
-        model.setLanche(itemPedido.getLanche());
-        model.setPedido(itemPedido.getPedido());
+        preencherReferencias(model, itemPedido);
 
         ItemPedidosModel salvo = itemPedidosRepository.save(model);
         ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setBebida(salvo.getBebida());
         dto.setLanche(salvo.getLanche());
         dto.setPedido(salvo.getPedido());
@@ -60,22 +71,34 @@ public class ItemPedidosService {
         return dto;
     }
 
-    public ItemPedidosResponseDto postItemPedidos(Integer id, ItemPedidosRequestDto itemPedido) {
+    public ItemPedidosResponseDto putItemPedidos(Integer id, ItemPedidosRequestDto itemPedido) {
         ItemPedidosModel model = itemPedidosRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Item pedidos não encontrado."));
 
-        model.setBebida(itemPedido.getBebida());
-        model.setLanche(itemPedido.getLanche());
-        model.setPedido(itemPedido.getPedido());
+        preencherReferencias(model, itemPedido);
 
         ItemPedidosModel salvo = itemPedidosRepository.save(model);
         ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setBebida(salvo.getBebida());
         dto.setLanche(salvo.getLanche());
         dto.setPedido(salvo.getPedido());
 
         return dto;
+    }
+
+    private void preencherReferencias(ItemPedidosModel model, ItemPedidosRequestDto itemPedido) {
+        if (itemPedido.getPedido().getId() == null || itemPedido.getLanche().getId() == null || itemPedido.getBebida().getId() == null) {
+            throw new ResourceNotFoundException("ID de pedido, lanche e bebida é obrigatório.");
+        }
+
+        model.setPedido(pedidosRepository.findById(itemPedido.getPedido().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado.")));
+        model.setLanche(lanchesRepository.findById(itemPedido.getLanche().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Lanche não encontrado.")));
+        model.setBebida(bebidasRepository.findById(itemPedido.getBebida().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Bebida não encontrada.")));
     }
 
     public void deleteItemPedidos(Integer id) {

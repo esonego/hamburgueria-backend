@@ -10,6 +10,8 @@ import lombok.Setter;
 @Setter
 public class ItemPedidosResponseDto {
 
+    private Integer id;
+
     private PedidosModel pedido;
     private LanchesModel lanche;
     private BebidasModel bebida;

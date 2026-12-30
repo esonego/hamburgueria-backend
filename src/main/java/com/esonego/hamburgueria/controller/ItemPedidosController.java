@@ -5,6 +5,7 @@ import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
 import com.esonego.hamburgueria.service.ItemPedidosService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,18 +35,18 @@ public class ItemPedidosController {
 
     @Operation(summary = "Cadastrar item pedido")
     @PostMapping
-    public ItemPedidosResponseDto postItemPedidos(@RequestBody ItemPedidosRequestDto itemPedido) {
+    public ItemPedidosResponseDto postItemPedidos(@Valid @RequestBody ItemPedidosRequestDto itemPedido) {
         return itemPedidosService.postItemPedidos(itemPedido);
     }
 
     @Operation(summary = "Editar item pedido")
-    @PutMapping
-    public ItemPedidosResponseDto postItemPedidos(@PathVariable Integer id, @RequestBody ItemPedidosRequestDto itemPedido) {
-        return itemPedidosService.postItemPedidos(id, itemPedido);
+    @PutMapping("/{id}")
+    public ItemPedidosResponseDto putItemPedidos(@PathVariable Integer id, @Valid @RequestBody ItemPedidosRequestDto itemPedido) {
+        return itemPedidosService.putItemPedidos(id, itemPedido);
     }
 
     @Operation(summary = "Deletar item pedido")
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public void deleteItemPedidos(@PathVariable Integer id) {
         itemPedidosService.deleteItemPedidos(id);
     }
