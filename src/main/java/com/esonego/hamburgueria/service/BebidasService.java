@@ -25,7 +25,7 @@ public class BebidasService {
                 .map(bebida -> {
                     BebidasResponseDto dto = new BebidasResponseDto();
                     dto.setNome(bebida.getNome());
-                    dto.setPrecoVenda(bebida.getPrecoCusto());
+                    dto.setPrecoVenda(bebida.getPrecoVenda());
                     dto.setPrecoCusto(bebida.getPrecoCusto());
                     return dto;
                 })
@@ -37,7 +37,7 @@ public class BebidasService {
                 .map(bebida -> { // nao precisa de stream pra abrir porque o retorno é optional
                     BebidasResponseDto dto = new BebidasResponseDto();
                     dto.setNome(bebida.getNome());
-                    dto.setPrecoVenda(bebida.getPrecoCusto());
+                    dto.setPrecoVenda(bebida.getPrecoVenda());
                     dto.setPrecoCusto(bebida.getPrecoCusto());
                     return dto;
                 })
@@ -55,7 +55,7 @@ public class BebidasService {
         BebidasResponseDto dto = new BebidasResponseDto();
 
         dto.setNome(salvo.getNome());
-        dto.setPrecoVenda(salvo.getPrecoCusto());
+        dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());
 
         return dto;
@@ -73,7 +73,7 @@ public class BebidasService {
         BebidasResponseDto dto = new BebidasResponseDto();
 
         dto.setNome(salvo.getNome());
-        dto.setPrecoVenda(salvo.getPrecoCusto());
+        dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());
 
         return dto;
