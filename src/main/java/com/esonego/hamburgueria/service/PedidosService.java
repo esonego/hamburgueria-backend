@@ -9,6 +9,7 @@ import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -50,12 +51,17 @@ public class PedidosService {
         ClientesModel cliente = clientesRepository.findById(pedido.getCliente().getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
+        Date dataPedido = new Date();
+
         model.setCliente(cliente);
+        model.setDataPedido(dataPedido);
 
         PedidosModel salvo = pedidosRepository.save(model);
 
         PedidosResponseDto dto = new PedidosResponseDto();
+        dto.setId(salvo.getId());
         dto.setCliente(salvo.getCliente());
+        dto.setDataPedido(salvo.getDataPedido());
 
         return dto;
     }
