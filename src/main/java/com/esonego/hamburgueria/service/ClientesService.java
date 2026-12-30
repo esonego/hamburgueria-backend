@@ -81,8 +81,8 @@ public class ClientesService {
         return dto;
     }
 
-    public ClientesResponseDto putClientes(Integer id, ClientesRequestDto cliente) {
-        ClientesModel model = clientesRepository.findById(id)
+    public ClientesResponseDto putClientes(String nome, ClientesRequestDto cliente) {
+        ClientesModel model = clientesRepository.findByNome(nome)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         model.setCep(cliente.getCep());
@@ -109,12 +109,10 @@ public class ClientesService {
         return dto;
     }
 
-    public void deleteClientes(Integer id) {
+    public void deleteClientes(String nome) {
+        ClientesModel model = clientesRepository.findByNome(nome)
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
-        if(!clientesRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Cliente não encontrada.");
-        }
-
-        clientesRepository.deleteById(id);
+        clientesRepository.delete(model);
     }
 }
