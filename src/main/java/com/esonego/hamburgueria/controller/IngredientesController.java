@@ -39,13 +39,13 @@ public class IngredientesController {
     }
 
     @Operation(summary = "Editar ingrediente")
-    @PutMapping
+    @PutMapping("/{id}")
     public IngredientesResponseDto putIngredientes(@PathVariable Integer id, @RequestBody IngredientesRequestDto ingrediente) {
         return ingredientesService.putIngredientes(id, ingrediente);
     }
 
     @Operation(summary = "Deletar ingrediente")
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public void deleteIngredientes(@PathVariable Integer id) {
         ingredientesService.deleteIngredientes(id);
     }

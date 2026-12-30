@@ -23,6 +23,7 @@ public class IngredientesService {
                 .stream()
                 .map(ingrediente -> {
                     IngredientesResponseDto dto = new IngredientesResponseDto();
+                    dto.setId(ingrediente.getId());
                     dto.setIngredientes(ingrediente.getIngredientes());
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
@@ -34,6 +35,7 @@ public class IngredientesService {
         return ingredientesRepository.findById(id)
                 .map(ingrediente -> {
                     IngredientesResponseDto dto = new IngredientesResponseDto();
+                    dto.setId(ingrediente.getId());
                     dto.setIngredientes(ingrediente.getIngredientes());
                     dto.setLanche(ingrediente.getLanche());
                     return dto;
@@ -51,6 +53,7 @@ public class IngredientesService {
         IngredientesResponseDto dto = new IngredientesResponseDto();
 
         dto.setLanche(salvo.getLanche());
+        dto.setId(salvo.getId());
         dto.setIngredientes(salvo.getIngredientes());
 
         return dto;
@@ -66,6 +69,7 @@ public class IngredientesService {
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setIngredientes(salvo.getIngredientes());
         dto.setLanche(salvo.getLanche());
 
