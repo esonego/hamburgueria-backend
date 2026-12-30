@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.ItemPedidosRequestDto;
 import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ItemPedidosModel;
 import com.esonego.hamburgueria.repository.BebidasRepository;
@@ -89,8 +90,8 @@ public class ItemPedidosService {
     }
 
     private void preencherReferencias(ItemPedidosModel model, ItemPedidosRequestDto itemPedido) {
-        if (itemPedido.getPedido().getId() == null || itemPedido.getLanche().getId() == null || itemPedido.getBebida().getId() == null) {
-            throw new ResourceNotFoundException("ID de pedido, lanche e bebida é obrigatório.");
+        if (itemPedido.getPedido() == null || itemPedido.getPedido().getId() == null || itemPedido.getLanche() == null || itemPedido.getLanche().getId() == null || itemPedido.getBebida() == null || itemPedido.getBebida().getId() == null) {
+            throw new InvalidRequestException("ID de pedido, lanche e bebida é obrigatório.");
         }
 
         model.setPedido(pedidosRepository.findById(itemPedido.getPedido().getId())
