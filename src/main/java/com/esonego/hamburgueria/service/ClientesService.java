@@ -77,7 +77,7 @@ public class ClientesService {
 
         model.setCep(cliente.getCep());
         model.setComplemento(cliente.getComplemento());
-        model.setEmail(cliente.getEmail());
+        model.setEmail(cliente.getEmail().trim().toLowerCase(java.util.Locale.ROOT));
         model.setNome(cliente.getNome());
         model.setSobrenome(cliente.getSobrenome());
         model.setRua(cliente.getRua());
@@ -106,7 +106,7 @@ public class ClientesService {
 
         model.setCep(cliente.getCep());
         model.setComplemento(cliente.getComplemento());
-        model.setEmail(cliente.getEmail());
+        model.setEmail(cliente.getEmail().trim().toLowerCase(java.util.Locale.ROOT));
         model.setNome(cliente.getNome());
         model.setSobrenome(cliente.getSobrenome());
         model.setRua(cliente.getRua());

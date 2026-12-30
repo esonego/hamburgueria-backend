@@ -3,6 +3,7 @@ package com.esonego.hamburgueria.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,6 +24,7 @@ public class ClientesRequestDto {
     @NotBlank(message = "Campo telefone precisa estar preenchido.")
     private String telefone;
 
+    @Pattern(regexp = "[0-9]{5}-?[0-9]{3}", message = "Campo cep deve conter 8 dígitos.")
     @NotBlank(message = "Campo cep precisa estar preenchido.")
     private String cep;
 
@@ -32,6 +34,5 @@ public class ClientesRequestDto {
     @NotNull(message = "Campo numero precisa estar preenchido.")
     private Integer numero;
 
-    @NotBlank(message = "Campo complemento precisa estar preenchido.")
     private String complemento;
 }
