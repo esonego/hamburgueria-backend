@@ -6,6 +6,8 @@ import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.LanchesRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,9 +26,21 @@ public class LanchesService {
     }
 
     public List<LanchesResponseDto> getLanches(String nome) {
+        return getLanches(nome, null);
+    }
+
+    public List<LanchesResponseDto> getLanches(String nome, String ordemPreco) {
+        Sort sort = Sort.unsorted();
+        if (ordemPreco != null) {
+            if (!ordemPreco.equalsIgnoreCase("asc") && !ordemPreco.equalsIgnoreCase("desc")) {
+                throw new InvalidRequestException("Ordem de preço deve ser asc ou desc.");
+            }
+            sort = Sort.by(Sort.Direction.fromString(ordemPreco), "precoVenda").and(Sort.by("id"));
+        }
+        nome = nome == null ? null : nome.trim();
         List<LanchesModel> lanches = nome == null || nome.isBlank()
-                ? lanchesRepository.findAll()
-                : lanchesRepository.findByNomeContainingIgnoreCase(nome);
+                ? lanchesRepository.findAll(sort)
+                : lanchesRepository.findByNomeContainingIgnoreCase(nome, sort);
 
         return lanches.stream()
                 .map(lanche -> {

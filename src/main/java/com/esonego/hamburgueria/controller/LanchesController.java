@@ -23,7 +23,11 @@ public class LanchesController {
 
     @Operation(summary = "Consultar lanches")
     @GetMapping
-    public List<LanchesResponseDto> getLanches(@RequestParam(required = false) String nome) {
+    public List<LanchesResponseDto> getLanches(@RequestParam(required = false) String nome,
+                                                   @RequestParam(required = false) String ordemPreco) {
+        if (ordemPreco != null) {
+            return lanchesService.getLanches(nome, ordemPreco);
+        }
         if (nome == null || nome.isBlank()) {
             return lanchesService.getLanches();
         }
