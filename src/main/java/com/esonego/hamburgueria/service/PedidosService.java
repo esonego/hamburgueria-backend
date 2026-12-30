@@ -2,6 +2,8 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
 import com.esonego.hamburgueria.dto.PedidosResponseDto;
+import com.esonego.hamburgueria.dto.PedidosResumoDto;
+import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
 import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ClientesModel;
@@ -10,6 +12,7 @@ import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -20,8 +23,10 @@ public class PedidosService {
 
     private final PedidosRepository pedidosRepository;
     private final ClientesRepository clientesRepository;
+    private final ItemPedidosService itemPedidosService;
 
-    public PedidosService(PedidosRepository pedidosRepository, ClientesRepository clientesRepository) {
+    public PedidosService(PedidosRepository pedidosRepository, ClientesRepository clientesRepository, ItemPedidosService itemPedidosService) {
+        this.itemPedidosService = itemPedidosService;
         this.pedidosRepository = pedidosRepository;
         this.clientesRepository = clientesRepository;
     }
@@ -64,6 +69,25 @@ public class PedidosService {
                     return dto;
                 })
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
+    }
+
+    public PedidosResumoDto getPedidosResumo(Integer id) {
+        PedidosResponseDto pedido = getPedidosId(id);
+        List<ItemPedidosResponseDto> itens = itemPedidosService.getItemPedidos(id, null);
+        BigDecimal totalAtual = BigDecimal.ZERO;
+        for (ItemPedidosResponseDto item : itens) {
+            if (item.getValorAtual() == null) {
+                totalAtual = null;
+                break;
+            }
+            totalAtual = totalAtual.add(item.getValorAtual());
+        }
+
+        PedidosResumoDto resumo = new PedidosResumoDto();
+        resumo.setPedido(pedido);
+        resumo.setItens(itens);
+        resumo.setTotalAtual(totalAtual);
+        return resumo;
     }
 
     public PedidosResponseDto postPedidos(PedidosRequestDto pedido) {

@@ -79,5 +79,8 @@ class ItemPedidosPesquisaTest {
         assertEquals(id, service.getItemPedidos(null, lancheRef.getId()).getFirst().getId());
         assertEquals(id, service.getItemPedidos(pedidoRef.getId(), lancheRef.getId()).getFirst().getId());
         assertTrue(service.getItemPedidos(pedidoRef.getId(), Integer.MAX_VALUE).isEmpty());
+        var resumo = pedidosService.getPedidosResumo(pedidoRef.getId());
+        assertEquals(id, resumo.getItens().getFirst().getId());
+        assertEquals(0, new BigDecimal("20").compareTo(resumo.getTotalAtual()));
     }
 }

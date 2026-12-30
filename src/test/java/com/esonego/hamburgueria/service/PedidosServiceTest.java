@@ -18,7 +18,7 @@ class PedidosServiceTest {
 
     private final PedidosRepository pedidos = mock(PedidosRepository.class);
     private final ClientesRepository clientes = mock(ClientesRepository.class);
-    private final PedidosService service = new PedidosService(pedidos, clientes);
+    private final PedidosService service = new PedidosService(pedidos, clientes, mock(ItemPedidosService.class));
 
     @Test
     void usaClienteExistenteNoCadastroEEdicao() {

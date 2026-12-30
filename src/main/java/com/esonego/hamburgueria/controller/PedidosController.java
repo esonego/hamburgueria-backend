@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.controller;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
 import com.esonego.hamburgueria.dto.PedidosResponseDto;
+import com.esonego.hamburgueria.dto.PedidosResumoDto;
 import com.esonego.hamburgueria.service.PedidosService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,6 +38,12 @@ public class PedidosController {
     @GetMapping("/{id}")
     public PedidosResponseDto getPedidosId(@PathVariable Integer id) {
         return pedidosService.getPedidosId(id);
+    }
+
+    @Operation(summary = "Consultar resumo do pedido com preços atuais")
+    @GetMapping("/{id}/resumo")
+    public PedidosResumoDto getPedidosResumo(@PathVariable Integer id) {
+        return pedidosService.getPedidosResumo(id);
     }
 
     @Operation(summary = "Cadastrar pedido")
