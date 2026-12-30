@@ -25,8 +25,24 @@ public class IngredientesService {
     }
 
     public List<IngredientesResponseDto> getIngredientes() {
-        return ingredientesRepository.findAll()
-                .stream()
+        return getIngredientes(null, null);
+    }
+
+    public List<IngredientesResponseDto> getIngredientes(Integer lancheId, String ingredientes) {
+        ingredientes = ingredientes == null || ingredientes.isBlank() ? null : ingredientes.trim();
+
+        List<IngredientesModel> resultado;
+        if (lancheId != null && ingredientes != null) {
+            resultado = ingredientesRepository.findByLancheIdAndIngredientesContainingIgnoreCase(lancheId, ingredientes);
+        } else if (lancheId != null) {
+            resultado = ingredientesRepository.findByLancheId(lancheId);
+        } else if (ingredientes != null) {
+            resultado = ingredientesRepository.findByIngredientesContainingIgnoreCase(ingredientes);
+        } else {
+            resultado = ingredientesRepository.findAll();
+        }
+
+        return resultado.stream()
                 .map(ingrediente -> {
                     IngredientesResponseDto dto = new IngredientesResponseDto();
                     dto.setId(ingrediente.getId());

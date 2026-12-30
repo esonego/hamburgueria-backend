@@ -55,6 +55,14 @@ class IngredientesControllerTest {
     }
 
     @Test
+    void pesquisaPorLancheEIngredientes() throws Exception {
+        when(service.getIngredientes(1, "queijo")).thenReturn(List.of());
+        mvc.perform(get("/ingredientes").param("lancheId", "1").param("ingredientes", "queijo"))
+                .andExpect(status().isOk());
+        verify(service).getIngredientes(1, "queijo");
+    }
+
+    @Test
     void rejeitaCamposObrigatoriosAusentes() throws Exception {
         mvc.perform(post("/ingredientes").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());

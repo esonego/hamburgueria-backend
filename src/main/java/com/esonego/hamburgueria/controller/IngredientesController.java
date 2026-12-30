@@ -23,8 +23,12 @@ public class IngredientesController {
 
     @Operation(summary = "Consultar ingredientes")
     @GetMapping
-    public List<IngredientesResponseDto> getIngredientes() {
-        return ingredientesService.getIngredientes();
+    public List<IngredientesResponseDto> getIngredientes(@RequestParam(required = false) Integer lancheId,
+                                                         @RequestParam(required = false) String ingredientes) {
+        if (lancheId == null && (ingredientes == null || ingredientes.isBlank())) {
+            return ingredientesService.getIngredientes();
+        }
+        return ingredientesService.getIngredientes(lancheId, ingredientes);
     }
 
     @Operation(summary = "Consultar ingrediente")
