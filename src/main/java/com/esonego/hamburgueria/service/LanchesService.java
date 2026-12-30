@@ -24,6 +24,7 @@ public class LanchesService {
                 .stream()
                 .map(lanche -> {
                     LanchesResponseDto dto = new LanchesResponseDto();
+                    dto.setId(lanche.getId());
                     dto.setNome(lanche.getNome());
                     dto.setPrecoVenda(lanche.getPrecoVenda());
                     dto.setPrecoCusto(lanche.getPrecoCusto());
@@ -36,6 +37,7 @@ public class LanchesService {
         return lanchesRepository.findById(id)
                 .map(lanche -> {
                     LanchesResponseDto dto = new LanchesResponseDto();
+                    dto.setId(lanche.getId());
                     dto.setNome(lanche.getNome());
                     dto.setPrecoVenda(lanche.getPrecoVenda());
                     dto.setPrecoCusto(lanche.getPrecoCusto());
@@ -54,6 +56,7 @@ public class LanchesService {
         LanchesModel salvo = lanchesRepository.save(model); // objeto com dados novos a partir do vazio, preenchido pelo usuario
         LanchesResponseDto dto = new LanchesResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());
@@ -72,6 +75,7 @@ public class LanchesService {
         LanchesModel salvo = lanchesRepository.save(model); // objeto recuperado com dados alterados apos usuario realizar alteracao
         LanchesResponseDto dto = new LanchesResponseDto(); // objeto dto vazio
 
+        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());
