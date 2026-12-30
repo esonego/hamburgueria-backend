@@ -43,6 +43,13 @@ class ItemPedidosControllerTest {
     }
 
     @Test
+    void pesquisaPorPedidoELanche() throws Exception {
+        mvc.perform(get("/itemPedidos").param("pedidoId", "1").param("lancheId", "2"))
+                .andExpect(status().isOk());
+        verify(itens).findByPedidoIdAndLancheId(1, 2);
+    }
+
+    @Test
     void cadastraComReferenciasExistentes() throws Exception {
         PedidosModel pedido = new PedidosModel();
         pedido.setId(1);

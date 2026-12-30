@@ -30,8 +30,22 @@ public class ItemPedidosService {
     }
 
     public List<ItemPedidosResponseDto> getItemPedidos() {
-        return itemPedidosRepository.findAll()
-                .stream()
+        return getItemPedidos(null, null);
+    }
+
+    public List<ItemPedidosResponseDto> getItemPedidos(Integer pedidoId, Integer lancheId) {
+        List<ItemPedidosModel> itens;
+        if (pedidoId != null && lancheId != null) {
+            itens = itemPedidosRepository.findByPedidoIdAndLancheId(pedidoId, lancheId);
+        } else if (pedidoId != null) {
+            itens = itemPedidosRepository.findByPedidoId(pedidoId);
+        } else if (lancheId != null) {
+            itens = itemPedidosRepository.findByLancheId(lancheId);
+        } else {
+            itens = itemPedidosRepository.findAll();
+        }
+
+        return itens.stream()
                 .map(itemPedido -> {
                     ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
                     dto.setId(itemPedido.getId());

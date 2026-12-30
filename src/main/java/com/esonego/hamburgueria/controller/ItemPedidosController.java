@@ -23,8 +23,12 @@ public class ItemPedidosController {
 
     @Operation(summary = "Consultar item pedidos")
     @GetMapping
-    public List<ItemPedidosResponseDto> getItemPedidos() {
-        return itemPedidosService.getItemPedidos();
+    public List<ItemPedidosResponseDto> getItemPedidos(@RequestParam(required = false) Integer pedidoId,
+                                                       @RequestParam(required = false) Integer lancheId) {
+        if (pedidoId == null && lancheId == null) {
+            return itemPedidosService.getItemPedidos();
+        }
+        return itemPedidosService.getItemPedidos(pedidoId, lancheId);
     }
 
     @Operation(summary = "Consultar item pedido")
