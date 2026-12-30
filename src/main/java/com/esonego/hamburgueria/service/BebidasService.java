@@ -24,6 +24,7 @@ public class BebidasService {
                 .stream() // usar o stream porque abro uma lista e seus objetos
                 .map(bebida -> {
                     BebidasResponseDto dto = new BebidasResponseDto();
+                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
                     dto.setPrecoVenda(bebida.getPrecoVenda());
                     dto.setPrecoCusto(bebida.getPrecoCusto());
@@ -36,6 +37,7 @@ public class BebidasService {
         return bebidasRepository.findById(id)
                 .map(bebida -> { // nao precisa de stream pra abrir porque o retorno é optional
                     BebidasResponseDto dto = new BebidasResponseDto();
+                    dto.setId(bebida.getId());
                     dto.setNome(bebida.getNome());
                     dto.setPrecoVenda(bebida.getPrecoVenda());
                     dto.setPrecoCusto(bebida.getPrecoCusto());
@@ -54,6 +56,7 @@ public class BebidasService {
         BebidasModel salvo = bebidasRepository.save(model);
         BebidasResponseDto dto = new BebidasResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());
@@ -72,6 +75,7 @@ public class BebidasService {
         BebidasModel salvo = bebidasRepository.save(model);
         BebidasResponseDto dto = new BebidasResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setNome(salvo.getNome());
         dto.setPrecoVenda(salvo.getPrecoVenda());
         dto.setPrecoCusto(salvo.getPrecoCusto());

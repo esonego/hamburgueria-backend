@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 @Setter
 public class BebidasResponseDto {
 
+    private Integer id;
     private String nome;
     private BigDecimal precoVenda;
     private BigDecimal precoCusto;
