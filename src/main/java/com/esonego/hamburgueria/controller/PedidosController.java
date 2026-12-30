@@ -6,8 +6,10 @@ import com.esonego.hamburgueria.service.PedidosService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Pedidos", description = "todos os metodos para pedidos")
@@ -23,8 +25,12 @@ public class PedidosController {
 
     @Operation(summary = "Consultar pedidos")
     @GetMapping
-    public List<PedidosResponseDto> getPedidos() {
-        return pedidosService.getPedidos();
+    public List<PedidosResponseDto> getPedidos(@RequestParam(required = false) Integer clienteId,
+                                               @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data) {
+        if (clienteId == null && data == null) {
+            return pedidosService.getPedidos();
+        }
+        return pedidosService.getPedidos(clienteId, data);
     }
 
     @Operation(summary = "Consultar pedido por id")

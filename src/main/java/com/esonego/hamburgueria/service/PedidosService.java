@@ -10,6 +10,8 @@ import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 
@@ -25,8 +27,23 @@ public class PedidosService {
     }
 
     public List<PedidosResponseDto> getPedidos() {
-        return pedidosRepository.findAll()
-                .stream()
+        return getPedidos(null, null);
+    }
+
+    public List<PedidosResponseDto> getPedidos(Integer clienteId, LocalDate data) {
+        List<PedidosModel> pedidos;
+        if (data != null) {
+            ZoneId zona = ZoneId.systemDefault();
+            Date inicio = Date.from(data.atStartOfDay(zona).toInstant());
+            Date fim = Date.from(data.plusDays(1).atStartOfDay(zona).toInstant());
+            pedidos = clienteId == null
+                    ? pedidosRepository.findByDataPedidoGreaterThanEqualAndDataPedidoLessThan(inicio, fim)
+                    : pedidosRepository.findByClienteIdAndDataPedidoGreaterThanEqualAndDataPedidoLessThan(clienteId, inicio, fim);
+        } else {
+            pedidos = clienteId == null ? pedidosRepository.findAll() : pedidosRepository.findByClienteId(clienteId);
+        }
+
+        return pedidos.stream()
                 .map(pedido -> {
                     PedidosResponseDto dto = new PedidosResponseDto();
                     dto.setId(pedido.getId());

@@ -55,6 +55,16 @@ class PedidosControllerTest {
     }
 
     @Test
+    void pesquisaPorClienteEData() throws Exception {
+        java.time.LocalDate data = java.time.LocalDate.of(2026, 1, 10);
+        when(service.getPedidos(1, data)).thenReturn(List.of());
+        mvc.perform(get("/pedidos").param("clienteId", "1").param("data", "2026-01-10"))
+                .andExpect(status().isOk());
+        verify(service).getPedidos(1, data);
+        mvc.perform(get("/pedidos").param("data", "data-invalida")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void rejeitaCamposObrigatoriosAusentes() throws Exception {
         mvc.perform(post("/pedidos").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
