@@ -2,10 +2,10 @@ package com.esonego.hamburgueria.controller;
 
 import com.esonego.hamburgueria.dto.LanchesRequestDto;
 import com.esonego.hamburgueria.dto.LanchesResponseDto;
-import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.service.LanchesService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,19 +35,19 @@ public class LanchesController {
 
     @Operation(summary = "Cadastrar lanche")
     @PostMapping
-    public LanchesResponseDto postLanches(@RequestBody LanchesRequestDto lanche) {
+    public LanchesResponseDto postLanches(@Valid @RequestBody LanchesRequestDto lanche) {
         return lanchesService.postLanches(lanche);
     }
 
     @Operation(summary = "Editar lanche")
     @PutMapping("/{id}")
-    public LanchesResponseDto putLanches(@PathVariable Integer id, @RequestBody LanchesRequestDto lanche) {
+    public LanchesResponseDto putLanches(@PathVariable Integer id, @Valid @RequestBody LanchesRequestDto lanche) {
         return lanchesService.putLanches(id, lanche);
     }
 
     @Operation(summary = "Deletar lanche")
     @DeleteMapping("/{id}")
-    public void deleteLanches(@PathVariable Integer id, @RequestBody LanchesModel lanche) {
+    public void deleteLanches(@PathVariable Integer id) {
         lanchesService.deleteLanches(id);
     }
 }
