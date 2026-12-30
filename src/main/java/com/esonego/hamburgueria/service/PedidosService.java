@@ -28,6 +28,7 @@ public class PedidosService {
                 .stream()
                 .map(pedido -> {
                     PedidosResponseDto dto = new PedidosResponseDto();
+                    dto.setId(pedido.getId());
                     dto.setCliente(pedido.getCliente());
                     dto.setDataPedido(pedido.getDataPedido());
                     return dto;
@@ -39,6 +40,7 @@ public class PedidosService {
         return pedidosRepository.findById(id)
                 .map(pedido -> {
                     PedidosResponseDto dto = new PedidosResponseDto();
+                    dto.setId(pedido.getId());
                     dto.setCliente(pedido.getCliente());
                     dto.setDataPedido(pedido.getDataPedido());
                     return dto;
@@ -70,10 +72,14 @@ public class PedidosService {
         PedidosModel model = pedidosRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
 
-        model.setCliente(pedido.getCliente());
+        ClientesModel cliente = clientesRepository.findById(pedido.getCliente().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
+
+        model.setCliente(cliente);
         PedidosModel salvo = pedidosRepository.save(model);
         PedidosResponseDto dto = new PedidosResponseDto();
 
+        dto.setId(salvo.getId());
         dto.setCliente(salvo.getCliente());
         dto.setDataPedido(salvo.getDataPedido());
 
