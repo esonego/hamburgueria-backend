@@ -1,6 +1,7 @@
 package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.IngredientesRequestDto;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.model.LanchesModel;
@@ -52,7 +53,7 @@ class IngredientesServiceTest {
     void rejeitaReferenciaSemId() {
         IngredientesRequestDto entrada = new IngredientesRequestDto();
         entrada.setLanche(new LanchesModel());
-        assertThrows(ResourceNotFoundException.class, () -> service.postIngredientes(entrada));
+        assertThrows(InvalidRequestException.class, () -> service.postIngredientes(entrada));
         verify(ingredientes, never()).save(any());
     }
 }

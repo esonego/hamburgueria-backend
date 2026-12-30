@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.IngredientesRequestDto;
 import com.esonego.hamburgueria.dto.IngredientesResponseDto;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.IngredientesModel;
 import com.esonego.hamburgueria.model.LanchesModel;
@@ -83,7 +84,7 @@ public class IngredientesService {
 
     private LanchesModel buscarLanche(IngredientesRequestDto ingrediente) {
         if (ingrediente.getLanche() == null || ingrediente.getLanche().getId() == null) {
-            throw new ResourceNotFoundException("Lanche não encontrado.");
+            throw new InvalidRequestException("ID do lanche é obrigatório.");
         }
 
         return lanchesRepository.findById(ingrediente.getLanche().getId())
