@@ -4,7 +4,9 @@ import com.esonego.hamburgueria.dto.IngredientesRequestDto;
 import com.esonego.hamburgueria.dto.IngredientesResponseDto;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.IngredientesModel;
+import com.esonego.hamburgueria.model.LanchesModel;
 import com.esonego.hamburgueria.repository.IngredientesRepository;
+import com.esonego.hamburgueria.repository.LanchesRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,8 +16,11 @@ public class IngredientesService {
 
     private final IngredientesRepository ingredientesRepository;
 
-    public IngredientesService(IngredientesRepository ingredientesRepository) {
+    private final LanchesRepository lanchesRepository;
+
+    public IngredientesService(IngredientesRepository ingredientesRepository, LanchesRepository lanchesRepository) {
         this.ingredientesRepository = ingredientesRepository;
+        this.lanchesRepository = lanchesRepository;
     }
 
     public List<IngredientesResponseDto> getIngredientes() {
@@ -47,7 +52,7 @@ public class IngredientesService {
         IngredientesModel model = new IngredientesModel();
 
         model.setIngredientes(ingrediente.getIngredientes());
-        model.setLanche(ingrediente.getLanche());
+        model.setLanche(buscarLanche(ingrediente));
 
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
@@ -64,7 +69,7 @@ public class IngredientesService {
                 .orElseThrow(() -> new ResourceNotFoundException("Ingredientes não encontrado."));
 
         model.setIngredientes(ingrediente.getIngredientes());
-        model.setLanche(ingrediente.getLanche());
+        model.setLanche(buscarLanche(ingrediente));
 
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
@@ -74,6 +79,15 @@ public class IngredientesService {
         dto.setLanche(salvo.getLanche());
 
         return dto;
+    }
+
+    private LanchesModel buscarLanche(IngredientesRequestDto ingrediente) {
+        if (ingrediente.getLanche() == null || ingrediente.getLanche().getId() == null) {
+            throw new ResourceNotFoundException("Lanche não encontrado.");
+        }
+
+        return lanchesRepository.findById(ingrediente.getLanche().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Lanche não encontrado."));
     }
 
     public void deleteIngredientes(Integer id) {
