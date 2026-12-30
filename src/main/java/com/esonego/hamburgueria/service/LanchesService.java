@@ -20,8 +20,15 @@ public class LanchesService {
     }
 
     public List<LanchesResponseDto> getLanches() {
-        return lanchesRepository.findAll()
-                .stream()
+        return getLanches(null);
+    }
+
+    public List<LanchesResponseDto> getLanches(String nome) {
+        List<LanchesModel> lanches = nome == null || nome.isBlank()
+                ? lanchesRepository.findAll()
+                : lanchesRepository.findByNomeContainingIgnoreCase(nome);
+
+        return lanches.stream()
                 .map(lanche -> {
                     LanchesResponseDto dto = new LanchesResponseDto();
                     dto.setId(lanche.getId());

@@ -55,6 +55,13 @@ class LanchesControllerTest {
     }
 
     @Test
+    void pesquisaPorNome() throws Exception {
+        when(service.getLanches("Salada")).thenReturn(List.of());
+        mvc.perform(get("/lanches").param("nome", " Salada ")).andExpect(status().isOk());
+        verify(service).getLanches("Salada");
+    }
+
+    @Test
     void rejeitaCamposObrigatoriosAusentes() throws Exception {
         mvc.perform(post("/lanches").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
