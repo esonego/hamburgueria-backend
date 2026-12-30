@@ -23,6 +23,7 @@ public class ClientesService {
                 .stream()
                 .map(cliente -> {
                     ClientesResponseDto dto = new ClientesResponseDto();
+                    dto.setId(cliente.getId());
                     dto.setCep(cliente.getCep());
                     dto.setComplemento(cliente.getComplemento());
                     dto.setEmail(cliente.getEmail());
@@ -40,6 +41,7 @@ public class ClientesService {
         return clientesRepository.findById(id)
                 .map(cliente -> {
                     ClientesResponseDto dto = new ClientesResponseDto();
+                    dto.setId(cliente.getId());
                     dto.setCep(cliente.getCep());
                     dto.setComplemento(cliente.getComplemento());
                     dto.setEmail(cliente.getEmail());
@@ -81,8 +83,8 @@ public class ClientesService {
         return dto;
     }
 
-    public ClientesResponseDto putClientes(String nome, ClientesRequestDto cliente) {
-        ClientesModel model = clientesRepository.findByNome(nome)
+    public ClientesResponseDto putClientes(Integer id, ClientesRequestDto cliente) {
+        ClientesModel model = clientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         model.setCep(cliente.getCep());
@@ -105,12 +107,13 @@ public class ClientesService {
         dto.setRua(salvo.getRua());
         dto.setTelefone(salvo.getTelefone());
         dto.setNumero(salvo.getNumero());
+        dto.setId(salvo.getId());
 
         return dto;
     }
 
-    public void deleteClientes(String nome) {
-        ClientesModel model = clientesRepository.findByNome(nome)
+    public void deleteClientes(Integer id) {
+        ClientesModel model = clientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         clientesRepository.delete(model);

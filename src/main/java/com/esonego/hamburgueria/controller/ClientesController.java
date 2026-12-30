@@ -39,14 +39,14 @@ public class ClientesController {
     }
 
     @Operation(summary = "Atualizar cliente")
-    @PutMapping
-    public ClientesResponseDto putClientes(@PathVariable String nome, @RequestBody ClientesRequestDto cliente) {
-        return clientesService.putClientes(nome, cliente);
+    @PutMapping("/{id}")
+    public ClientesResponseDto putClientes(@PathVariable Integer id, @RequestBody ClientesRequestDto cliente) {
+        return clientesService.putClientes(id, cliente);
     }
 
     @Operation(summary = "Deletar cliente")
-    @DeleteMapping
-    public void deleteClientes(@PathVariable String nome) {
-        clientesService.deleteClientes(nome);
+    @DeleteMapping("/{id}")
+    public void deleteClientes(@PathVariable Integer id) {
+        clientesService.deleteClientes(id);
     }
 }
