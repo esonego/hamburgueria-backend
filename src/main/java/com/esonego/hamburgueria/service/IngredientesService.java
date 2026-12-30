@@ -62,7 +62,6 @@ public class IngredientesService {
 
         model.setIngredientes(ingrediente.getIngredientes());
         model.setLanche(ingrediente.getLanche());
-        model.setId(ingrediente.getLanche().getId());
 
         IngredientesModel salvo = ingredientesRepository.save(model);
         IngredientesResponseDto dto = new IngredientesResponseDto();
