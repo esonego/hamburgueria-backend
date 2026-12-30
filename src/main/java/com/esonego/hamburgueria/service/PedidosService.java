@@ -2,6 +2,7 @@ package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
 import com.esonego.hamburgueria.dto.PedidosResponseDto;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.PedidosModel;
@@ -86,7 +87,7 @@ public class PedidosService {
 
     private ClientesModel buscarCliente(PedidosRequestDto pedido) {
         if (pedido.getCliente() == null || pedido.getCliente().getId() == null) {
-            throw new ResourceNotFoundException("Cliente não encontrado.");
+            throw new InvalidRequestException("ID do cliente é obrigatório.");
         }
 
         return clientesRepository.findById(pedido.getCliente().getId())

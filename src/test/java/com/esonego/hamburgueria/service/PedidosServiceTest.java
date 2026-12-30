@@ -1,6 +1,7 @@
 package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
+import com.esonego.hamburgueria.exception.InvalidRequestException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
 import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.PedidosModel;
@@ -42,7 +43,7 @@ class PedidosServiceTest {
     void rejeitaClienteInexistenteOuSemId() {
         PedidosRequestDto entrada = new PedidosRequestDto();
         entrada.setCliente(new ClientesModel());
-        assertThrows(ResourceNotFoundException.class, () -> service.postPedidos(entrada));
+        assertThrows(InvalidRequestException.class, () -> service.postPedidos(entrada));
         entrada.getCliente().setId(99);
         assertThrows(ResourceNotFoundException.class, () -> service.postPedidos(entrada));
         verify(pedidos, never()).save(any());
