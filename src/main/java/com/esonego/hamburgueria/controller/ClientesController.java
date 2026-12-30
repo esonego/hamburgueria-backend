@@ -5,6 +5,7 @@ import com.esonego.hamburgueria.dto.ClientesResponseDto;
 import com.esonego.hamburgueria.service.ClientesService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,13 +35,13 @@ public class ClientesController {
 
     @Operation(summary = "Cadastrar cliente")
     @PostMapping
-    public ClientesResponseDto postClientes(@RequestBody ClientesRequestDto cliente) {
+    public ClientesResponseDto postClientes(@Valid @RequestBody ClientesRequestDto cliente) {
         return clientesService.postClientes(cliente);
     }
 
     @Operation(summary = "Atualizar cliente")
     @PutMapping("/{id}")
-    public ClientesResponseDto putClientes(@PathVariable Integer id, @RequestBody ClientesRequestDto cliente) {
+    public ClientesResponseDto putClientes(@PathVariable Integer id, @Valid @RequestBody ClientesRequestDto cliente) {
         return clientesService.putClientes(id, cliente);
     }
 

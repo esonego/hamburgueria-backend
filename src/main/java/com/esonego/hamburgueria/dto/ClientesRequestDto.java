@@ -1,5 +1,6 @@
 package com.esonego.hamburgueria.dto;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -15,6 +16,7 @@ public class ClientesRequestDto {
     @NotBlank(message = "Campo sobrenome precisa estar preenchido.")
     private String sobrenome;
 
+    @Email(message = "Campo email deve ser válido.")
     @NotBlank(message = "Campo email precisa estar preenchido.")
     private String email;
 
