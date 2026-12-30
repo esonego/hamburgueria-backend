@@ -19,8 +19,25 @@ public class ClientesService {
     }
 
     public List<ClientesResponseDto> getClientes() {
-        return clientesRepository.findAll()
-                .stream()
+        return getClientes(null, null);
+    }
+
+    public List<ClientesResponseDto> getClientes(String nome, String email) {
+        nome = nome == null || nome.isBlank() ? null : nome.trim();
+        email = email == null || email.isBlank() ? null : email.trim();
+
+        List<ClientesModel> clientes;
+        if (nome != null && email != null) {
+            clientes = clientesRepository.findByNomeContainingIgnoreCaseAndEmailContainingIgnoreCase(nome, email);
+        } else if (nome != null) {
+            clientes = clientesRepository.findByNomeContainingIgnoreCase(nome);
+        } else if (email != null) {
+            clientes = clientesRepository.findByEmailContainingIgnoreCase(email);
+        } else {
+            clientes = clientesRepository.findAll();
+        }
+
+        return clientes.stream()
                 .map(cliente -> {
                     ClientesResponseDto dto = new ClientesResponseDto();
                     dto.setId(cliente.getId());

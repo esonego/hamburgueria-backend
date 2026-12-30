@@ -55,6 +55,14 @@ class ClientesControllerTest {
     }
 
     @Test
+    void pesquisaPorNomeEEmail() throws Exception {
+        when(service.getClientes("Ana", "example.com")).thenReturn(List.of());
+        mvc.perform(get("/clientes").param("nome", " Ana ").param("email", " example.com "))
+                .andExpect(status().isOk());
+        verify(service).getClientes(" Ana ", " example.com ");
+    }
+
+    @Test
     void rejeitaCamposObrigatoriosAusentes() throws Exception {
         mvc.perform(post("/clientes").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());

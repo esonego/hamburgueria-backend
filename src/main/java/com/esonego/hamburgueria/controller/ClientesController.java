@@ -23,8 +23,12 @@ public class ClientesController {
 
     @Operation(summary = "Consultar clientes")
     @GetMapping
-    public List<ClientesResponseDto> getClientes() {
-        return clientesService.getClientes();
+    public List<ClientesResponseDto> getClientes(@RequestParam(required = false) String nome,
+                                                   @RequestParam(required = false) String email) {
+        if ((nome == null || nome.isBlank()) && (email == null || email.isBlank())) {
+            return clientesService.getClientes();
+        }
+        return clientesService.getClientes(nome, email);
     }
 
     @Operation(summary = "Consultar cliente por id")
