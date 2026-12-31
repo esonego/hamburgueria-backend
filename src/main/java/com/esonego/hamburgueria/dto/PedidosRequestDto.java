@@ -1,14 +1,18 @@
 package com.esonego.hamburgueria.dto;
 
 import com.esonego.hamburgueria.model.ClientesModel;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.Valid;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 @Getter
 @Setter
 public class PedidosRequestDto {
 
-    @NotNull(message = "Campo cliente precisa estar preenchido")
     private ClientesModel cliente;
+
+    @Valid
+    private List<ItemPedidosRequestDto> itens;
 }

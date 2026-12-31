@@ -12,5 +12,9 @@ public class PedidosResumoDto {
 
     private PedidosResponseDto pedido;
     private List<ItemPedidosResponseDto> itens;
-    private BigDecimal totalAtual;
+    private BigDecimal totalPedido;
+
+    public BigDecimal getTotalAtual() {
+        return totalPedido;
+    }
 }

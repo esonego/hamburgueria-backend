@@ -58,6 +58,12 @@ public class PedidosController {
         return pedidosService.putPedidos(id, pedido);
     }
 
+    @Operation(summary = "Finalizar pedido")
+    @PatchMapping("/{id}/finalizar")
+    public PedidosResponseDto finalizarPedidos(@PathVariable Integer id) {
+        return pedidosService.finalizarPedidos(id);
+    }
+
     @Operation(summary = "Deletar pedido")
     @DeleteMapping("/{id}")
     public void deletePedidos(@PathVariable Integer id) {

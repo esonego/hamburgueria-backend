@@ -48,6 +48,11 @@ public class GlobalExceptionHandler {
                 .body("JSON Inválido ou mal-feito.");
     }
 
+    @ExceptionHandler(PedidoFinalizadoException.class)
+    public ResponseEntity<String> handlePedidoFinalizado(PedidoFinalizadoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
     @ExceptionHandler(InvalidRequestException.class)
     public ResponseEntity<String> handleInvalidRequest(InvalidRequestException ex) {
         return ResponseEntity

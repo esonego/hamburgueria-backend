@@ -7,21 +7,34 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @Setter
 public class ItemPedidosResponseDto {
 
     private Integer id;
-
     private PedidosModel pedido;
     private LanchesModel lanche;
     private BebidasModel bebida;
+    private Integer quantidade;
+    private BigDecimal precoUnitario;
+    private List<ItemPedidoAdicionalDto> adicionais;
 
-    public BigDecimal getValorAtual() {
-        if (lanche == null || bebida == null || lanche.getPrecoVenda() == null || bebida.getPrecoVenda() == null) {
+    public BigDecimal getValorTotal() {
+        if (precoUnitario == null || quantidade == null) {
             return null;
         }
-        return lanche.getPrecoVenda().add(bebida.getPrecoVenda());
+        BigDecimal unitario = precoUnitario;
+        if (adicionais != null) {
+            for (ItemPedidoAdicionalDto adicional : adicionais) {
+                unitario = unitario.add(adicional.getPrecoUnitario());
+            }
+        }
+        return unitario.multiply(BigDecimal.valueOf(quantidade));
+    }
+
+    public BigDecimal getValorAtual() {
+        return getValorTotal();
     }
 }

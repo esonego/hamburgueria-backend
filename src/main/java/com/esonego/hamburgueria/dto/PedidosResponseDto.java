@@ -13,4 +13,5 @@ public class PedidosResponseDto {
     private Integer id;
     private ClientesModel cliente;
     private Date dataPedido;
+    private boolean finalizado;
 }

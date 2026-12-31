@@ -1,4 +1,5 @@
 package com.esonego.hamburgueria.model;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -6,10 +7,10 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "bedidas")
+@Table(name = "bebidas")
 @Getter
 @Setter
-public class  BebidasModel {
+public class BebidasModel {
 
     @Id
     @Column(nullable = false)

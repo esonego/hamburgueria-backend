@@ -72,7 +72,7 @@ class ItemPedidosPesquisaTest {
         ItemPedidosRequestDto entrada = new ItemPedidosRequestDto();
         entrada.setPedido(pedidoRef);
         entrada.setLanche(lancheRef);
-        entrada.setBebida(bebidaRef);
+
         Integer id = service.postItemPedidos(entrada).getId();
 
         assertEquals(id, service.getItemPedidos(pedidoRef.getId(), null).getFirst().getId());
@@ -81,6 +81,6 @@ class ItemPedidosPesquisaTest {
         assertTrue(service.getItemPedidos(pedidoRef.getId(), Integer.MAX_VALUE).isEmpty());
         var resumo = pedidosService.getPedidosResumo(pedidoRef.getId());
         assertEquals(id, resumo.getItens().getFirst().getId());
-        assertEquals(0, new BigDecimal("20").compareTo(resumo.getTotalAtual()));
+        assertEquals(0, new BigDecimal("10").compareTo(resumo.getTotalAtual()));
     }
 }

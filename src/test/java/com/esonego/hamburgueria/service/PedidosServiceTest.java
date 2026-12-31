@@ -1,9 +1,8 @@
 package com.esonego.hamburgueria.service;
 
 import com.esonego.hamburgueria.dto.PedidosRequestDto;
-import com.esonego.hamburgueria.exception.InvalidRequestException;
+import com.esonego.hamburgueria.exception.PedidoFinalizadoException;
 import com.esonego.hamburgueria.exception.ResourceNotFoundException;
-import com.esonego.hamburgueria.model.ClientesModel;
 import com.esonego.hamburgueria.model.PedidosModel;
 import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
@@ -21,31 +20,27 @@ class PedidosServiceTest {
     private final PedidosService service = new PedidosService(pedidos, clientes, mock(ItemPedidosService.class));
 
     @Test
-    void usaClienteExistenteNoCadastroEEdicao() {
-        ClientesModel referencia = new ClientesModel();
-        referencia.setId(1);
-        ClientesModel existente = new ClientesModel();
-        existente.setId(1);
-        when(clientes.findById(1)).thenReturn(Optional.of(existente));
+    void permitePedidoSemCliente() {
         when(pedidos.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        PedidosModel atual = new PedidosModel();
-        atual.setId(2);
-        when(pedidos.findById(2)).thenReturn(Optional.of(atual));
-        PedidosRequestDto entrada = new PedidosRequestDto();
-        entrada.setCliente(referencia);
-
-        assertSame(existente, service.postPedidos(entrada).getCliente());
-        assertNotNull(atual.getId());
-        assertSame(existente, service.putPedidos(2, entrada).getCliente());
+        assertNull(service.postPedidos(new PedidosRequestDto()).getCliente());
     }
 
     @Test
-    void rejeitaClienteInexistenteOuSemId() {
-        PedidosRequestDto entrada = new PedidosRequestDto();
-        entrada.setCliente(new ClientesModel());
-        assertThrows(InvalidRequestException.class, () -> service.postPedidos(entrada));
-        entrada.getCliente().setId(99);
+    void rejeitaClienteInexistente() {
+        var entrada = new PedidosRequestDto();
+        var cliente = new com.esonego.hamburgueria.model.ClientesModel();
+        cliente.setId(99);
+        entrada.setCliente(cliente);
         assertThrows(ResourceNotFoundException.class, () -> service.postPedidos(entrada));
-        verify(pedidos, never()).save(any());
+    }
+
+    @Test
+    void pedidoFinalizadoNaoPodeSerEditadoOuExcluido() {
+        PedidosModel pedido = new PedidosModel();
+        pedido.setFinalizado(true);
+        when(pedidos.buscarParaAlterar(1)).thenReturn(Optional.of(pedido));
+        assertThrows(PedidoFinalizadoException.class, () -> service.putPedidos(1, new PedidosRequestDto()));
+        assertThrows(PedidoFinalizadoException.class, () -> service.deletePedidos(1));
+        assertTrue(service.finalizarPedidos(1).isFinalizado());
     }
 }

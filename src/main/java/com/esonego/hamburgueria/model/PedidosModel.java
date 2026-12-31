@@ -13,14 +13,16 @@ import java.util.Date;
 public class PedidosModel {
 
     @Id
-    @Column(nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "cliente_id", nullable = false)
+    @JoinColumn(name = "cliente_id")
     private ClientesModel cliente;
 
     @Column(name = "data_pedido")
     private Date dataPedido;
+
+    @Column(nullable = false)
+    private boolean finalizado = false;
 }

@@ -1,25 +1,23 @@
 package com.esonego.hamburgueria.dto;
 
-import com.esonego.hamburgueria.model.BebidasModel;
-import com.esonego.hamburgueria.model.LanchesModel;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ItemPedidosValorTest {
 
     @Test
-    void calculaValorAtualDosProdutos() {
+    void calculaValorComQuantidadeEAdicionais() {
         ItemPedidosResponseDto dto = new ItemPedidosResponseDto();
-        assertNull(dto.getValorAtual());
-        LanchesModel lanche = new LanchesModel();
-        lanche.setPrecoVenda(new BigDecimal("20.00"));
-        BebidasModel bebida = new BebidasModel();
-        bebida.setPrecoVenda(new BigDecimal("8.50"));
-        dto.setLanche(lanche);
-        dto.setBebida(bebida);
-        assertEquals(new BigDecimal("28.50"), dto.getValorAtual());
+        assertNull(dto.getValorTotal());
+        dto.setPrecoUnitario(new BigDecimal("20.00"));
+        dto.setQuantidade(3);
+        ItemPedidoAdicionalDto adicional = new ItemPedidoAdicionalDto();
+        adicional.setPrecoUnitario(new BigDecimal("2.50"));
+        dto.setAdicionais(List.of(adicional));
+        assertEquals(new BigDecimal("67.50"), dto.getValorTotal());
     }
 }

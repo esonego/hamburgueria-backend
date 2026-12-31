@@ -1,16 +1,12 @@
 package com.esonego.hamburgueria.service;
 
-import com.esonego.hamburgueria.dto.PedidosRequestDto;
-import com.esonego.hamburgueria.dto.PedidosResponseDto;
-import com.esonego.hamburgueria.dto.PedidosResumoDto;
-import com.esonego.hamburgueria.dto.ItemPedidosResponseDto;
-import com.esonego.hamburgueria.exception.InvalidRequestException;
-import com.esonego.hamburgueria.exception.ResourceNotFoundException;
-import com.esonego.hamburgueria.model.ClientesModel;
-import com.esonego.hamburgueria.model.PedidosModel;
+import com.esonego.hamburgueria.dto.*;
+import com.esonego.hamburgueria.exception.*;
+import com.esonego.hamburgueria.model.*;
 import com.esonego.hamburgueria.repository.ClientesRepository;
 import com.esonego.hamburgueria.repository.PedidosRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -25,16 +21,19 @@ public class PedidosService {
     private final ClientesRepository clientesRepository;
     private final ItemPedidosService itemPedidosService;
 
-    public PedidosService(PedidosRepository pedidosRepository, ClientesRepository clientesRepository, ItemPedidosService itemPedidosService) {
-        this.itemPedidosService = itemPedidosService;
+    public PedidosService(PedidosRepository pedidosRepository, ClientesRepository clientesRepository,
+                          ItemPedidosService itemPedidosService) {
         this.pedidosRepository = pedidosRepository;
         this.clientesRepository = clientesRepository;
+        this.itemPedidosService = itemPedidosService;
     }
 
+    @Transactional(readOnly = true)
     public List<PedidosResponseDto> getPedidos() {
         return getPedidos(null, null);
     }
 
+    @Transactional(readOnly = true)
     public List<PedidosResponseDto> getPedidos(Integer clienteId, LocalDate data) {
         List<PedidosModel> pedidos;
         if (data != null) {
@@ -47,100 +46,102 @@ public class PedidosService {
         } else {
             pedidos = clienteId == null ? pedidosRepository.findAll() : pedidosRepository.findByClienteId(clienteId);
         }
-
-        return pedidos.stream()
-                .map(pedido -> {
-                    PedidosResponseDto dto = new PedidosResponseDto();
-                    dto.setId(pedido.getId());
-                    dto.setCliente(pedido.getCliente());
-                    dto.setDataPedido(pedido.getDataPedido());
-                    return dto;
-                })
-                .toList();
+        return pedidos.stream().map(this::resposta).toList();
     }
 
+    @Transactional(readOnly = true)
     public PedidosResponseDto getPedidosId(Integer id) {
-        return pedidosRepository.findById(id)
-                .map(pedido -> {
-                    PedidosResponseDto dto = new PedidosResponseDto();
-                    dto.setId(pedido.getId());
-                    dto.setCliente(pedido.getCliente());
-                    dto.setDataPedido(pedido.getDataPedido());
-                    return dto;
-                })
-                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
+        return resposta(pedidosRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado.")));
     }
 
+    @Transactional(readOnly = true)
     public PedidosResumoDto getPedidosResumo(Integer id) {
-        PedidosResponseDto pedido = getPedidosId(id);
-        List<ItemPedidosResponseDto> itens = itemPedidosService.getItemPedidos(id, null);
-        BigDecimal totalAtual = BigDecimal.ZERO;
-        for (ItemPedidosResponseDto item : itens) {
-            if (item.getValorAtual() == null) {
-                totalAtual = null;
-                break;
-            }
-            totalAtual = totalAtual.add(item.getValorAtual());
-        }
-
         PedidosResumoDto resumo = new PedidosResumoDto();
-        resumo.setPedido(pedido);
+        resumo.setPedido(getPedidosId(id));
+        List<ItemPedidosResponseDto> itens = itemPedidosService.getItemPedidos(id, null);
         resumo.setItens(itens);
-        resumo.setTotalAtual(totalAtual);
+        BigDecimal total = BigDecimal.ZERO;
+        for (ItemPedidosResponseDto item : itens) {
+            total = total.add(item.getValorTotal());
+        }
+        resumo.setTotalPedido(total);
         return resumo;
     }
 
-    public PedidosResponseDto postPedidos(PedidosRequestDto pedido) {
+    @Transactional
+    public PedidosResponseDto postPedidos(PedidosRequestDto entrada) {
         PedidosModel model = new PedidosModel();
-        ClientesModel cliente = buscarCliente(pedido);
-
-        Date dataPedido = new Date();
-
-        model.setCliente(cliente);
-        model.setDataPedido(dataPedido);
-
+        model.setCliente(buscarCliente(entrada));
+        model.setDataPedido(new Date());
         PedidosModel salvo = pedidosRepository.save(model);
-
-        PedidosResponseDto dto = new PedidosResponseDto();
-        dto.setId(salvo.getId());
-        dto.setCliente(salvo.getCliente());
-        dto.setDataPedido(salvo.getDataPedido());
-
-        return dto;
+        adicionarItens(salvo, entrada.getItens());
+        return resposta(salvo);
     }
 
-    public PedidosResponseDto putPedidos(Integer id, PedidosRequestDto pedido) {
-        PedidosModel model = pedidosRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
-
-        ClientesModel cliente = buscarCliente(pedido);
-
-        model.setCliente(cliente);
-        PedidosModel salvo = pedidosRepository.save(model);
-        PedidosResponseDto dto = new PedidosResponseDto();
-
-        dto.setId(salvo.getId());
-        dto.setCliente(salvo.getCliente());
-        dto.setDataPedido(salvo.getDataPedido());
-
-        return dto;
-    }
-
-    private ClientesModel buscarCliente(PedidosRequestDto pedido) {
-        if (pedido.getCliente() == null || pedido.getCliente().getId() == null) {
-            throw new InvalidRequestException("ID do cliente é obrigatório.");
+    @Transactional
+    public PedidosResponseDto putPedidos(Integer id, PedidosRequestDto entrada) {
+        PedidosModel model = buscarAberto(id);
+        model.setCliente(buscarCliente(entrada));
+        if (entrada.getItens() != null) {
+            itemPedidosService.removerItensPedido(id);
+            adicionarItens(model, entrada.getItens());
         }
+        return resposta(pedidosRepository.save(model));
+    }
 
-        return clientesRepository.findById(pedido.getCliente().getId())
+    @Transactional
+    public PedidosResponseDto finalizarPedidos(Integer id) {
+        PedidosModel model = pedidosRepository.buscarParaAlterar(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
+        if (!model.isFinalizado()) {
+            if (itemPedidosService.getItemPedidos(id, null).isEmpty()) {
+                throw new InvalidRequestException("Pedido sem itens não pode ser finalizado.");
+            }
+            model.setFinalizado(true);
+            pedidosRepository.save(model);
+        }
+        return resposta(model);
+    }
+
+    @Transactional
+    public void deletePedidos(Integer id) {
+        PedidosModel model = buscarAberto(id);
+        itemPedidosService.removerItensPedido(id);
+        pedidosRepository.delete(model);
+    }
+
+    private void adicionarItens(PedidosModel pedido, List<ItemPedidosRequestDto> itens) {
+        if (itens == null) return;
+        for (ItemPedidosRequestDto item : itens) {
+            if (item == null || (item.getPedido() != null && !pedido.getId().equals(item.getPedido().getId()))) {
+                throw new InvalidRequestException("Item inválido para o pedido.");
+            }
+            item.setPedido(pedido);
+            itemPedidosService.postItemPedidos(item);
+        }
+    }
+
+    private PedidosModel buscarAberto(Integer id) {
+        PedidosModel model = pedidosRepository.buscarParaAlterar(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado."));
+        if (model.isFinalizado()) throw new PedidoFinalizadoException();
+        return model;
+    }
+
+    private ClientesModel buscarCliente(PedidosRequestDto entrada) {
+        if (entrada.getCliente() == null) return null;
+        if (entrada.getCliente().getId() == null) throw new InvalidRequestException("ID do cliente é obrigatório.");
+        return clientesRepository.findById(entrada.getCliente().getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
     }
 
-    public void deletePedidos(Integer id) {
-
-        if(!pedidosRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Pedido não encontrado.");
-        }
-
-        pedidosRepository.deleteById(id);
+    private PedidosResponseDto resposta(PedidosModel model) {
+        PedidosResponseDto dto = new PedidosResponseDto();
+        dto.setId(model.getId());
+        dto.setCliente(model.getCliente());
+        dto.setDataPedido(model.getDataPedido());
+        dto.setFinalizado(model.isFinalizado());
+        return dto;
     }
 }

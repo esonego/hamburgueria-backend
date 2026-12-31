@@ -65,11 +65,10 @@ class PedidosControllerTest {
     }
 
     @Test
-    void rejeitaCamposObrigatoriosAusentes() throws Exception {
-        mvc.perform(post("/pedidos").contentType(MediaType.APPLICATION_JSON).content("{}"))
-                .andExpect(status().isBadRequest());
-        mvc.perform(put("/pedidos/1").contentType(MediaType.APPLICATION_JSON).content("{}"))
-                .andExpect(status().isBadRequest());
-        verifyNoInteractions(service);
+    void permiteClienteOpcionalEFinaliza() throws Exception {
+        when(service.finalizarPedidos(1)).thenReturn(new PedidosResponseDto());
+        mvc.perform(post("/pedidos").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isOk());
+        mvc.perform(patch("/pedidos/1/finalizar")).andExpect(status().isOk());
+        verify(service).finalizarPedidos(1);
     }
 }
